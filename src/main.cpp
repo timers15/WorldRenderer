@@ -5,6 +5,7 @@
 #include "World.h"
 #include "ExampleObjects.h"
 #include "XboxController.h"
+#include "GlbMesh.h"
 
 void Setup3D() {
     glMatrixMode(GL_PROJECTION);
@@ -39,13 +40,14 @@ int main() {
     World world;
     world.Add(std::make_unique<CornflowerClear>());
 
-    auto meshPtr = std::make_unique<ObjMesh>("assets/cube.obj");
-    ObjMesh* mesh = meshPtr.get();
+    // Load GLB mesh (export any model from Blender as .glb)
+    auto meshPtr = std::make_unique<GlbMesh>("assets/model.glb");
+    GlbMesh* mesh = meshPtr.get();
     if (!mesh->Loaded()) {
-        meshPtr = std::make_unique<ObjMesh>("../assets/cube.obj");
+        meshPtr = std::make_unique<GlbMesh>("../assets/model.glb");
         mesh = meshPtr.get();
     }
-    mesh->scale = 1.2f;
+    mesh->scale = 1.0f;
     world.Add(std::move(meshPtr));
 
     XboxController controller;

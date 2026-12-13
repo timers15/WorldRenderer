@@ -30,16 +30,12 @@ sudo apt install libglfw3-dev libgl1-mesa-dev
 
 ## GLB support
 
-`include/GlbMesh.h` loads `.glb` files via tinygltf.
+The demo loads `assets/model.glb`.
 
-1. Download the single header:
-   ```bash
-   curl -L -o include/tiny_gltf.h https://raw.githubusercontent.com/syoyo/tinygltf/master/tiny_gltf.h
-   ```
-2. Use it:
-   ```cpp
-   world.Add(std::make_unique<GlbMesh>("assets/model.glb"));
-   ```
+1. `make` automatically downloads `tiny_gltf.h`
+2. Export a model from Blender as `.glb` and save it as `assets/model.glb`
+3. `make test`
+
 
 - `include/World.h` — Object base + World
 - `include/ExampleObjects.h` — Triangle, CornflowerClear, and ObjMesh
