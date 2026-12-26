@@ -4,11 +4,9 @@
 #include <string>
 #include <iostream>
 #include <vector>
+#include <unordered_map>
 
 // Requires tiny_gltf.h in the include path.
-// Download from: https://github.com/syoyo/tinygltf/blob/master/tiny_gltf.h
-// Put it in include/ and define TINYGLTF_IMPLEMENTATION in exactly one .cpp
-
 #define TINYGLTF_IMPLEMENTATION
 #define STB_IMAGE_IMPLEMENTATION
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -27,8 +25,16 @@ public:
             return;
         }
         loaded = true;
+        LoadTextures();
         std::cout << "Loaded GLB: " << path
-                  << " (" << model.meshes.size() << " meshes)\n";
+                  << " (" << model.meshes.size() << " meshes, "
+                  << textures.size() << " textures)\n";
+    }
+
+    ~GlbMesh() {
+        for (auto& [idx, tex] : textures) {
+            if (tex) glDeleteTextures(1, &tex);
+        }
     }
 
     void Render() override {
@@ -39,19 +45,55 @@ public:
         glRotatef(rotY, 0, 1, 0);
         glScalef(scale, scale, scale);
 
-        // Minimal immediate-mode draw of first mesh (positions only)
+        glEnable(GL_TEXTURE_2D);
+
         for (const auto& mesh : model.meshes) {
             for (const auto& prim : mesh.primitives) {
                 if (prim.mode != TINYGLTF_MODE_TRIANGLES) continue;
 
+                // Bind base color texture if present
+                GLuint tex = 0;
+                if (prim.material >= 0) {
+                    const auto& mat = model.materials[prim.material];
+                    int texIndex = mat.pbrMetallicRoughness.baseColorTexture.index;
+                    if (texIndex >= 0 && textures.count(texIndex))
+                        tex = textures[texIndex];
+                }
+                if (tex) {
+                    glBindTexture(GL_TEXTURE_2D, tex);
+                    glColor3f(1, 1, 1);
+                } else {
+                    glBindTexture(GL_TEXTURE_2D, 0);
+                    glColor3f(0.7f, 0.8f, 0.9f);
+                }
+
+                // Positions
                 const auto& posAcc = model.accessors[prim.attributes.at("POSITION")];
                 const auto& posView = model.bufferViews[posAcc.bufferView];
                 const auto& posBuf = model.buffers[posView.buffer];
                 const float* positions = reinterpret_cast<const float*>(
                     &posBuf.data[posView.byteOffset + posAcc.byteOffset]);
 
+                // Texture coordinates (optional)
+                const float* texcoords = nullptr;
+                if (prim.attributes.count("TEXCOORD_0")) {
+                    const auto& uvAcc = model.accessors[prim.attributes.at("TEXCOORD_0")];
+                    const auto& uvView = model.bufferViews[uvAcc.bufferView];
+                    const auto& uvBuf = model.buffers[uvView.buffer];
+                    texcoords = reinterpret_cast<const float*>(
+                        &uvBuf.data[uvView.byteOffset + uvAcc.byteOffset]);
+                }
+
                 glBegin(GL_TRIANGLES);
-                glColor3f(0.7f, 0.8f, 0.9f);
+
+                auto emitVertex = [&](unsigned int idx) {
+                    if (texcoords) {
+                        const float* uv = texcoords + idx * 2;
+                        glTexCoord2f(uv[0], uv[1]);
+                    }
+                    const float* v = positions + idx * 3;
+                    glVertex3f(v[0], v[1], v[2]);
+                };
 
                 if (prim.indices >= 0) {
                     const auto& idxAcc = model.accessors[prim.indices];
@@ -67,26 +109,51 @@ public:
                             idx = reinterpret_cast<const uint32_t*>(idxData)[i];
                         else
                             idx = idxData[i];
-
-                        const float* v = positions + idx * 3;
-                        glVertex3f(v[0], v[1], v[2]);
+                        emitVertex(idx);
                     }
                 } else {
-                    for (size_t i = 0; i < posAcc.count; ++i) {
-                        const float* v = positions + i * 3;
-                        glVertex3f(v[0], v[1], v[2]);
-                    }
+                    for (size_t i = 0; i < posAcc.count; ++i)
+                        emitVertex(static_cast<unsigned int>(i));
                 }
+
                 glEnd();
             }
         }
 
+        glBindTexture(GL_TEXTURE_2D, 0);
+        glDisable(GL_TEXTURE_2D);
         glPopMatrix();
     }
 
     bool Loaded() const { return loaded; }
 
 private:
+    void LoadTextures() {
+        for (size_t i = 0; i < model.textures.size(); ++i) {
+            const auto& tex = model.textures[i];
+            if (tex.source < 0) continue;
+            const auto& img = model.images[tex.source];
+            if (img.image.empty()) continue;
+
+            GLuint id = 0;
+            glGenTextures(1, &id);
+            glBindTexture(GL_TEXTURE_2D, id);
+
+            GLenum format = (img.component == 4) ? GL_RGBA : GL_RGB;
+            glTexImage2D(GL_TEXTURE_2D, 0, format, img.width, img.height, 0,
+                         format, GL_UNSIGNED_BYTE, img.image.data());
+
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+
+            textures[static_cast<int>(i)] = id;
+        }
+        glBindTexture(GL_TEXTURE_2D, 0);
+    }
+
     tinygltf::Model model;
+    std::unordered_map<int, GLuint> textures;
     bool loaded = false;
 };
