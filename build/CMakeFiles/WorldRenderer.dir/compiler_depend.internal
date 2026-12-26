@@ -5,6 +5,7 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o
  /home/tim/WorldRenderer/src/main.cpp
  /home/tim/WorldRenderer/include/ExampleObjects.h
  /home/tim/WorldRenderer/include/GlbMesh.h
+ /home/tim/WorldRenderer/include/IGameController.h
  /home/tim/WorldRenderer/include/World.h
  /home/tim/WorldRenderer/include/XboxController.h
  /home/tim/WorldRenderer/include/json.hpp

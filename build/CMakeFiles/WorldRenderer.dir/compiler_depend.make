@@ -4,6 +4,7 @@
 CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cpp \
   /home/tim/WorldRenderer/include/ExampleObjects.h \
   /home/tim/WorldRenderer/include/GlbMesh.h \
+  /home/tim/WorldRenderer/include/IGameController.h \
   /home/tim/WorldRenderer/include/World.h \
   /home/tim/WorldRenderer/include/XboxController.h \
   /home/tim/WorldRenderer/include/json.hpp \
@@ -734,8 +735,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/functexcept.h:
 
-/usr/include/c++/13/bits/stl_bvector.h:
-
 /usr/include/c++/13/bits/stl_algobase.h:
 
 /usr/include/c++/13/bits/stl_algo.h:
@@ -761,10 +760,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/c++/13/bits/sstream.tcc:
 
 /usr/include/c++/13/bits/shared_ptr.h:
-
-/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
-
-/usr/include/c++/13/bits/string_view.tcc:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/clwbintrin.h:
 
@@ -864,6 +859,8 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/forward_list:
 
+/usr/include/c++/13/bits/fstream.tcc:
+
 /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
 
 /usr/include/c++/13/bits/stl_multimap.h:
@@ -874,21 +871,9 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/exception_ptr.h:
 
+/usr/include/c++/13/bits/stl_bvector.h:
+
 /usr/include/x86_64-linux-gnu/asm/errno.h:
-
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
-/usr/include/c++/13/bits/stream_iterator.h:
-
-/usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
-
-/usr/include/c++/13/bits/enable_special_members.h:
-
-/usr/include/c++/13/bits/stl_raw_storage_iter.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h:
-
-/usr/include/c++/13/algorithm:
 
 /usr/include/c++/13/bits/stl_vector.h:
 
@@ -972,9 +957,21 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /home/tim/WorldRenderer/src/main.cpp:
 
+/usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
+
+/usr/include/c++/13/bits/enable_special_members.h:
+
+/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
+
+/usr/include/c++/13/bits/stream_iterator.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
 /usr/include/c++/13/bits/charconv.h:
+
+/usr/include/x86_64-linux-gnu/bits/errno.h:
+
+/usr/include/c++/13/bits/stl_pair.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/adxintrin.h:
 
@@ -1024,13 +1021,21 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/ext/string_conversions.h:
 
-/usr/include/x86_64-linux-gnu/bits/long-double.h:
+/usr/include/c++/13/bits/stl_raw_storage_iter.h:
 
-/usr/include/c++/13/bits/algorithmfwd.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h:
+
+/usr/include/c++/13/algorithm:
+
+/home/tim/WorldRenderer/include/IGameController.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/amxtileintrin.h:
 
 /home/tim/WorldRenderer/include/World.h:
+
+/usr/include/x86_64-linux-gnu/bits/long-double.h:
+
+/usr/include/c++/13/bits/algorithmfwd.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
 
@@ -1092,8 +1097,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/alloca.h:
 
-/usr/include/c++/13/bits/fstream.tcc:
-
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
 
 /usr/include/c++/13/bits/chrono.h:
@@ -1139,6 +1142,10 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
 
 /usr/include/c++/13/sstream:
+
+/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
+
+/usr/include/c++/13/bits/string_view.tcc:
 
 /usr/include/c++/13/bits/memory_resource.h:
 
@@ -1189,10 +1196,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/c++/13/cwchar:
 
 /usr/include/c++/13/debug/assertions.h:
-
-/usr/include/c++/13/bits/stl_pair.h:
-
-/usr/include/x86_64-linux-gnu/bits/errno.h:
 
 /usr/include/c++/13/ext/aligned_buffer.h:
 

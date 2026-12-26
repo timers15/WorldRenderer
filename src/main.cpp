@@ -1,3 +1,4 @@
+
 #include <GLFW/glfw3.h>
 #include <cmath>
 #include <iostream>
@@ -40,7 +41,6 @@ int main() {
     World world;
     world.Add(std::make_unique<CornflowerClear>());
 
-    // Load GLB mesh (export any model from Blender as .glb)
     auto meshPtr = std::make_unique<GlbMesh>("assets/model.glb");
     GlbMesh* mesh = meshPtr.get();
     if (!mesh->Loaded()) {
@@ -65,10 +65,21 @@ int main() {
         lastTime = now;
 
         controller.Update();
+controller.Update();
 
-        mesh->x    += controller.leftX  * moveSpeed * dt;
-        mesh->y    -= controller.leftY  * moveSpeed * dt;
-        mesh->rotY += controller.rightX * rotSpeed  * dt;
+mesh->x += controller.GetAxis(IGameController::Axis::LeftX) * moveSpeed * dt;
+mesh->y -= controller.GetAxis(IGameController::Axis::LeftY) * moveSpeed * dt;
+
+// Quaternion rotation from right stick
+float rx = controller.GetAxis(IGameController::Axis::RightX);
+float ry = controller.GetAxis(IGameController::Axis::RightY);
+
+if (rx != 0.0f || ry != 0.0f) {
+    Quat yaw   = Quat::FromAxisAngle(0, 1, 0, rx * rotSpeed * dt * 0.0174533f);
+    Quat pitch = Quat::FromAxisAngle(1, 0, 0, ry * rotSpeed * dt * 0.0174533f);
+    mesh->rot = yaw * mesh->rot * pitch;
+    mesh->rot.Normalize();
+}
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         world.Render();

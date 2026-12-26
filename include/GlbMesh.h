@@ -6,7 +6,6 @@
 #include <vector>
 #include <unordered_map>
 
-// Requires tiny_gltf.h in the include path.
 #define TINYGLTF_IMPLEMENTATION
 #define STB_IMAGE_IMPLEMENTATION
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -42,7 +41,17 @@ public:
 
         glPushMatrix();
         glTranslatef(x, y, z);
-        glRotatef(rotY, 0, 1, 0);
+
+        // Quaternion to matrix
+        float w = rot.w, xq = rot.x, yq = rot.y, zq = rot.z;
+        float m[16] = {
+            1 - 2*(yq*yq + zq*zq),  2*(xq*yq - w*zq),      2*(xq*zq + w*yq),      0,
+            2*(xq*yq + w*zq),      1 - 2*(xq*xq + zq*zq),  2*(yq*zq - w*xq),      0,
+            2*(xq*zq - w*yq),      2*(yq*zq + w*xq),      1 - 2*(xq*xq + yq*yq),  0,
+            0,                      0,                      0,                      1
+        };
+        glMultMatrixf(m);
+
         glScalef(scale, scale, scale);
 
         glEnable(GL_TEXTURE_2D);
@@ -51,7 +60,6 @@ public:
             for (const auto& prim : mesh.primitives) {
                 if (prim.mode != TINYGLTF_MODE_TRIANGLES) continue;
 
-                // Bind base color texture if present
                 GLuint tex = 0;
                 if (prim.material >= 0) {
                     const auto& mat = model.materials[prim.material];
@@ -67,14 +75,12 @@ public:
                     glColor3f(0.7f, 0.8f, 0.9f);
                 }
 
-                // Positions
                 const auto& posAcc = model.accessors[prim.attributes.at("POSITION")];
                 const auto& posView = model.bufferViews[posAcc.bufferView];
                 const auto& posBuf = model.buffers[posView.buffer];
                 const float* positions = reinterpret_cast<const float*>(
                     &posBuf.data[posView.byteOffset + posAcc.byteOffset]);
 
-                // Texture coordinates (optional)
                 const float* texcoords = nullptr;
                 if (prim.attributes.count("TEXCOORD_0")) {
                     const auto& uvAcc = model.accessors[prim.attributes.at("TEXCOORD_0")];

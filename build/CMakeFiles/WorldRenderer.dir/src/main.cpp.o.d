@@ -203,7 +203,7 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/fstream.tcc /usr/include/c++/13/sstream \
  /usr/include/c++/13/bits/sstream.tcc \
  /home/tim/WorldRenderer/include/XboxController.h \
- /home/tim/WorldRenderer/include/GlbMesh.h \
+ /home/tim/WorldRenderer/include/IGameController.h \
  /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
  /usr/include/c++/13/bits/hashtable.h \
@@ -211,6 +211,7 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/enable_special_members.h \
  /usr/include/c++/13/bits/node_handle.h \
  /usr/include/c++/13/bits/erase_if.h \
+ /home/tim/WorldRenderer/include/GlbMesh.h \
  /home/tim/WorldRenderer/include/tiny_gltf.h /usr/include/c++/13/cassert \
  /usr/include/assert.h /usr/include/c++/13/cstdint \
  /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h \
