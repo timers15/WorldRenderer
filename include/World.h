@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <cmath>
+#include <GLFW/glfw3.h>
 
 struct Quat {
     float w = 1, x = 0, y = 0, z = 0;
@@ -32,33 +33,66 @@ class Object {
 public:
     virtual ~Object() = default;
     virtual void Render() = 0;
+    virtual void Think(float dt) {}
 
     float x = 0, y = 0, z = 0;
     Quat rot;
     float scale = 1.0f;
-	virtual void Think(float dt) {};
+
+    Object* parent = nullptr;
+    std::vector<std::unique_ptr<Object>> children;
+
+    void AddChild(std::unique_ptr<Object> child) {
+        child->parent = this;
+        children.push_back(std::move(child));
+    }
+
+    void ThinkAll(float dt) {
+        Think(dt);
+        for (auto& c : children) c->ThinkAll(dt);
+    }
+
+    void RenderAll() {
+        glPushMatrix();
+        ApplyLocalTransform();
+        Render();
+        for (auto& c : children) c->RenderAll();
+        glPopMatrix();
+    }
+
+protected:
+    void ApplyLocalTransform() {
+        glTranslatef(x, y, z);
+
+        float w = rot.w, xq = rot.x, yq = rot.y, zq = rot.z;
+        float m[16] = {
+            1 - 2*(yq*yq + zq*zq),  2*(xq*yq - w*zq),      2*(xq*zq + w*yq),      0,
+            2*(xq*yq + w*zq),      1 - 2*(xq*xq + zq*zq),  2*(yq*zq - w*xq),      0,
+            2*(xq*zq - w*yq),      2*(yq*zq + w*xq),      1 - 2*(xq*xq + yq*yq),  0,
+            0,                      0,                      0,                      1
+        };
+        glMultMatrixf(m);
+        glScalef(scale, scale, scale);
+    }
 };
 
 class World {
 public:
     void Add(std::unique_ptr<Object> obj) {
-        objects.push_back(std::move(obj));
+        roots.push_back(std::move(obj));
+    }
+
+    void Think(float dt) {
+        for (auto& obj : roots) obj->ThinkAll(dt);
     }
 
     void Render() {
-        for (auto& obj : objects) {
-            obj->Render();
-        }
+        for (auto& obj : roots) obj->RenderAll();
     }
 
-    void Clear() { objects.clear(); }
-    size_t Count() const { return objects.size(); }
-void Think(float dt) {
-    for (auto& obj : objects) {
-        obj->Think(dt);
-    }
-}
+    void Clear() { roots.clear(); }
+    size_t Count() const { return roots.size(); }
 
 private:
-    std::vector<std::unique_ptr<Object>> objects;
+    std::vector<std::unique_ptr<Object>> roots;
 };

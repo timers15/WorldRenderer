@@ -14,6 +14,11 @@ public:
             mesh = std::make_unique<GlbMesh>("../assets/model.glb");
         mesh->scale = 1.0f;
         // store pointer if you need to control it later
+
+	auto child=std::make_unique<GlbMesh>("assets/model.glb");
+	child->x=0.5;
+	child->scale=0.3;
+	mesh->AddChild(child);
         playerMesh = mesh.get();
         world.Add(std::move(mesh));
     }
