@@ -21,7 +21,7 @@ test: build
 	@build/WorldRenderer
 
 edit:
-	gvim Makefile src/*.cpp include/*.h
+	gvim Makefile CMakeLists.txt src/*.cpp include/*.h
 
 clean:
 	rm -rf build

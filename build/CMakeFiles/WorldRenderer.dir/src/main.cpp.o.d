@@ -375,4 +375,8 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
  /usr/include/x86_64-linux-gnu/bits/uio_lim.h /usr/include/c++/13/math.h \
- /home/tim/WorldRenderer/include/stb_image_write.h
+ /home/tim/WorldRenderer/include/stb_image_write.h \
+ /home/tim/WorldRenderer/include/SampleGame.h \
+ /home/tim/WorldRenderer/include/WorldLoader.h \
+ /home/tim/WorldRenderer/include/SampleGameLogic.h \
+ /home/tim/WorldRenderer/include/GameLogic.h

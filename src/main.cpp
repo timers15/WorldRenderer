@@ -7,6 +7,8 @@
 #include "ExampleObjects.h"
 #include "XboxController.h"
 #include "GlbMesh.h"
+#include "SampleGame.h"
+#include "SampleGameLogic.h"
 
 void Setup3D() {
     glMatrixMode(GL_PROJECTION);
@@ -41,16 +43,10 @@ int main() {
     World world;
     world.Add(std::make_unique<CornflowerClear>());
 
-    auto meshPtr = std::make_unique<GlbMesh>("assets/model.glb");
-    GlbMesh* mesh = meshPtr.get();
-    if (!mesh->Loaded()) {
-        meshPtr = std::make_unique<GlbMesh>("../assets/model.glb");
-        mesh = meshPtr.get();
-    }
-    mesh->scale = 1.0f;
-    world.Add(std::move(meshPtr));
-
+	SampleGame loader;
+loader.Load(world);
     XboxController controller;
+	SampleGameLogic logic(world,controller,loader.GetPlayerMesh());
 
     std::cout << "World has " << world.Count() << " objects.\n";
     std::cout << "Left stick: move | Right stick: rotate\n";
@@ -64,22 +60,7 @@ int main() {
         float dt = static_cast<float>(now - lastTime);
         lastTime = now;
 
-        controller.Update();
-controller.Update();
-
-mesh->x += controller.GetAxis(IGameController::Axis::LeftX) * moveSpeed * dt;
-mesh->y -= controller.GetAxis(IGameController::Axis::LeftY) * moveSpeed * dt;
-
-// Quaternion rotation from right stick
-float rx = controller.GetAxis(IGameController::Axis::RightX);
-float ry = controller.GetAxis(IGameController::Axis::RightY);
-
-if (rx != 0.0f || ry != 0.0f) {
-    Quat yaw   = Quat::FromAxisAngle(0, 1, 0, rx * rotSpeed * dt * 0.0174533f);
-    Quat pitch = Quat::FromAxisAngle(1, 0, 0, ry * rotSpeed * dt * 0.0174533f);
-    mesh->rot = yaw * mesh->rot * pitch;
-    mesh->rot.Normalize();
-}
+	logic.Update(dt);
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         world.Render();

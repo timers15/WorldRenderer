@@ -3,9 +3,13 @@
 
 CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cpp \
   /home/tim/WorldRenderer/include/ExampleObjects.h \
+  /home/tim/WorldRenderer/include/GameLogic.h \
   /home/tim/WorldRenderer/include/GlbMesh.h \
   /home/tim/WorldRenderer/include/IGameController.h \
+  /home/tim/WorldRenderer/include/SampleGame.h \
+  /home/tim/WorldRenderer/include/SampleGameLogic.h \
   /home/tim/WorldRenderer/include/World.h \
+  /home/tim/WorldRenderer/include/WorldLoader.h \
   /home/tim/WorldRenderer/include/XboxController.h \
   /home/tim/WorldRenderer/include/json.hpp \
   /home/tim/WorldRenderer/include/stb_image.h \
@@ -663,8 +667,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
-
 /usr/include/x86_64-linux-gnu/bits/timex.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
@@ -719,7 +721,9 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
-/usr/include/x86_64-linux-gnu/bits/floatn.h:
+/usr/include/x86_64-linux-gnu/bits/endian.h:
+
+/usr/include/x86_64-linux-gnu/bits/byteswap.h:
 
 /usr/include/c++/13/bits/stl_map.h:
 
@@ -740,8 +744,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/c++/13/bits/stl_algo.h:
 
 /home/tim/WorldRenderer/include/json.hpp:
-
-/usr/include/GL/glext.h:
 
 /usr/include/c++/13/cstddef:
 
@@ -803,12 +805,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/erase_if.h:
 
-/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
-
-/usr/include/c++/13/bits/requires_hosted.h:
-
-/usr/include/GL/gl.h:
-
 /usr/include/c++/13/bits/basic_ios.tcc:
 
 /usr/include/c++/13/pstl/execution_defs.h:
@@ -820,6 +816,12 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/c++/13/bits/stl_heap.h:
 
 /usr/include/c++/13/utility:
+
+/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
+
+/usr/include/GL/gl.h:
+
+/usr/include/c++/13/bits/requires_hosted.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vlbwintrin.h:
 
@@ -857,35 +859,47 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/node_handle.h:
 
+/home/tim/WorldRenderer/include/GameLogic.h:
+
 /usr/include/c++/13/forward_list:
 
 /usr/include/c++/13/bits/fstream.tcc:
 
-/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/adxintrin.h:
 
-/usr/include/c++/13/bits/stl_multimap.h:
+/usr/include/c++/13/bits/fs_path.h:
 
-/usr/include/c++/13/bits/locale_conv.h:
+/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
-/usr/include/c++/13/bits/istream.tcc:
+/usr/include/c++/13/bits/charconv.h:
 
-/usr/include/c++/13/bits/exception_ptr.h:
+/usr/include/x86_64-linux-gnu/bits/errno.h:
 
-/usr/include/c++/13/bits/stl_bvector.h:
+/usr/include/c++/13/bits/stl_pair.h:
 
-/usr/include/x86_64-linux-gnu/asm/errno.h:
+/usr/include/c++/13/cstdio:
 
-/usr/include/c++/13/bits/stl_vector.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h:
 
-/usr/include/c++/13/bits/valarray_array.h:
+/usr/include/c++/13/fstream:
 
-/usr/include/c++/13/bits/atomic_lockfree_defines.h:
+/usr/include/c++/13/bits/fs_fwd.h:
 
-/usr/include/KHR/khrplatform.h:
+/usr/include/c++/13/bits/memoryfwd.h:
 
-/usr/include/x86_64-linux-gnu/sys/types.h:
+/usr/include/x86_64-linux-gnu/bits/setjmp.h:
 
-/usr/include/c++/13/unordered_set:
+/usr/include/time.h:
+
+/usr/include/c++/13/bits/locale_facets_nonio.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vnnivlintrin.h:
+
+/usr/include/c++/13/bits/fs_dir.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
+
+/usr/include/c++/13/sstream:
 
 /usr/include/c++/13/bits/stl_tempbuf.h:
 
@@ -893,19 +907,9 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/codecvt.h:
 
-/usr/include/asm-generic/int-ll64.h:
-
-/usr/include/c++/13/bits/shared_ptr_atomic.h:
-
-/usr/include/c++/13/set:
-
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
 
 /usr/include/c++/13/any:
-
-/usr/include/assert.h:
-
-/usr/include/c++/13/backward/auto_ptr.h:
 
 /usr/include/c++/13/cctype:
 
@@ -923,13 +927,17 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/basic_ios.h:
 
-/usr/include/c++/13/bits/fs_fwd.h:
+/usr/include/x86_64-linux-gnu/bits/floatn.h:
 
-/usr/include/c++/13/bits/memoryfwd.h:
+/home/tim/WorldRenderer/include/SampleGame.h:
 
-/usr/include/x86_64-linux-gnu/bits/setjmp.h:
+/usr/include/assert.h:
 
-/usr/include/time.h:
+/usr/include/c++/13/backward/auto_ptr.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512ifmaintrin.h:
+
+/usr/include/c++/13/ext/string_conversions.h:
 
 /usr/include/c++/13/bits/hash_bytes.h:
 
@@ -951,6 +959,10 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/asm-generic/types.h:
 
+/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
+
+/usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
+
 /usr/lib/gcc/x86_64-linux-gnu/13/include/clflushoptintrin.h:
 
 /usr/include/c++/13/array:
@@ -965,34 +977,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/stream_iterator.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
-
-/usr/include/c++/13/bits/charconv.h:
-
-/usr/include/x86_64-linux-gnu/bits/errno.h:
-
-/usr/include/c++/13/bits/stl_pair.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/adxintrin.h:
-
-/usr/include/c++/13/bits/fs_path.h:
-
-/usr/include/c++/13/cstdio:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h:
-
-/usr/include/c++/13/fstream:
-
-/usr/include/c++/13/bits/basic_string.tcc:
-
-/usr/include/c++/13/bits/stringfwd.h:
-
-/usr/include/c++/13/bits/locale_classes.tcc:
-
-/usr/include/c++/13/bits/uniform_int_dist.h:
-
-/usr/include/c++/13/bits/valarray_before.h:
-
 /usr/include/c++/13/bits/stl_construct.h:
 
 /usr/include/asm-generic/posix_types.h:
@@ -1001,31 +985,13 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/stdc-predef.h:
 
-/usr/include/c++/13/bits/concept_check.h:
-
-/home/tim/WorldRenderer/include/stb_image.h:
-
-/usr/include/c++/13/bits/alloc_traits.h:
-
-/usr/include/c++/13/bits/atomic_base.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/wbnoinvdintrin.h:
-
-/usr/include/c++/13/bits/stl_uninitialized.h:
-
-/usr/include/c++/13/bits/new_allocator.h:
-
-/usr/include/c++/13/bits/uses_allocator_args.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512ifmaintrin.h:
-
-/usr/include/c++/13/ext/string_conversions.h:
-
 /usr/include/c++/13/bits/stl_raw_storage_iter.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h:
 
 /usr/include/c++/13/algorithm:
+
+/usr/include/c++/13/bits/stl_bvector.h:
 
 /home/tim/WorldRenderer/include/IGameController.h:
 
@@ -1037,6 +1003,26 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/algorithmfwd.h:
 
+/usr/include/c++/13/bits/locale_conv.h:
+
+/usr/include/c++/13/bits/istream.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
+
+/usr/include/c++/13/bits/stl_multimap.h:
+
+/usr/include/c++/13/bits/exception_ptr.h:
+
+/usr/include/c++/13/bits/vector.tcc:
+
+/usr/include/c++/13/optional:
+
+/usr/include/c++/13/bits/stl_vector.h:
+
+/usr/include/x86_64-linux-gnu/sys/types.h:
+
+/usr/include/c++/13/unordered_set:
+
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
 
 /usr/include/c++/13/bits/std_function.h:
@@ -1047,19 +1033,61 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/hashtable_policy.h:
 
+/usr/include/asm-generic/int-ll64.h:
+
+/usr/include/c++/13/bits/shared_ptr_atomic.h:
+
+/usr/include/c++/13/set:
+
+/usr/include/c++/13/bits/atomic_base.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/wbnoinvdintrin.h:
+
+/usr/include/c++/13/bits/stl_uninitialized.h:
+
+/usr/include/c++/13/bits/new_allocator.h:
+
+/usr/include/c++/13/bits/uses_allocator_args.h:
+
+/usr/include/c++/13/bits/concept_check.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
+
+/home/tim/WorldRenderer/include/WorldLoader.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/vpclmulqdqintrin.h:
+
+/usr/include/features.h:
+
 /usr/include/string.h:
 
 /usr/include/c++/13/bits/forward_list.h:
 
-/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
+/usr/include/GL/glext.h:
 
-/usr/include/GLFW/glfw3.h:
+/home/tim/WorldRenderer/include/SampleGameLogic.h:
 
-/usr/include/c++/13/bits/streambuf_iterator.h:
+/usr/include/c++/13/bits/valarray_array.h:
 
-/usr/include/c++/13/ostream:
+/usr/include/KHR/khrplatform.h:
 
-/usr/include/c++/13/tr1/riemann_zeta.tcc:
+/usr/include/c++/13/bits/atomic_lockfree_defines.h:
+
+/usr/include/x86_64-linux-gnu/asm/errno.h:
+
+/usr/include/c++/13/bits/alloc_traits.h:
+
+/home/tim/WorldRenderer/include/stb_image.h:
+
+/usr/include/c++/13/bits/stringfwd.h:
+
+/usr/include/c++/13/bits/valarray_before.h:
+
+/usr/include/c++/13/bits/basic_string.tcc:
+
+/usr/include/c++/13/bits/uniform_int_dist.h:
+
+/usr/include/c++/13/bits/locale_classes.tcc:
 
 /usr/include/c++/13/bits/predefined_ops.h:
 
@@ -1080,12 +1108,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/c++/13/bits/allocated_ptr.h:
 
 /usr/include/c++/13/clocale:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512erintrin.h:
-
-/usr/include/c++/13/bits/streambuf.tcc:
-
-/usr/include/c++/13/bits/specfun.h:
 
 /usr/include/c++/13/atomic:
 
@@ -1133,15 +1155,21 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/bits/unordered_set.h:
 
-/usr/include/c++/13/bits/locale_facets_nonio.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512erintrin.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/avx512vnnivlintrin.h:
+/usr/include/c++/13/bits/specfun.h:
 
-/usr/include/c++/13/bits/fs_dir.h:
+/usr/include/c++/13/bits/streambuf.tcc:
 
-/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
+/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
 
-/usr/include/c++/13/sstream:
+/usr/include/GLFW/glfw3.h:
+
+/usr/include/c++/13/bits/streambuf_iterator.h:
+
+/usr/include/c++/13/ostream:
+
+/usr/include/c++/13/tr1/riemann_zeta.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
@@ -1152,10 +1180,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/c++/13/streambuf:
 
 /usr/include/c++/13/bits/valarray_after.h:
-
-/usr/include/c++/13/optional:
-
-/usr/include/c++/13/bits/vector.tcc:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/avxvnniintrin.h:
 
@@ -1207,9 +1231,9 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/c++/13/ext/alloc_traits.h:
 
-/usr/include/c++/13/bits/gslice_array.h:
-
 /home/tim/WorldRenderer/include/tiny_gltf.h:
+
+/usr/include/c++/13/bits/gslice_array.h:
 
 /usr/include/c++/13/new:
 
@@ -1325,10 +1349,6 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 
 /usr/include/ctype.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/vpclmulqdqintrin.h:
-
-/usr/include/features.h:
-
 /usr/include/c++/13/debug/debug.h:
 
 /usr/include/linux/errno.h:
@@ -1362,11 +1382,3 @@ CMakeFiles/WorldRenderer.dir/src/main.cpp.o: /home/tim/WorldRenderer/src/main.cp
 /usr/include/x86_64-linux-gnu/asm/types.h:
 
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
-
-/usr/include/x86_64-linux-gnu/bits/byteswap.h:
-
-/usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
-
-/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
-
-/usr/include/x86_64-linux-gnu/bits/endian.h:
