@@ -18,7 +18,7 @@ public:
 	auto child=std::make_unique<GlbMesh>("assets/model.glb");
 	child->x=0.5;
 	child->scale=0.3;
-	mesh->AddChild(child);
+	mesh->AddChild(std::move(child));
         playerMesh = mesh.get();
         world.Add(std::move(mesh));
     }
