@@ -21,5 +21,6 @@ public:
     virtual float GetAxis(Axis a) const = 0;
     virtual void mapAxis(Axis a,int i) =0;
 virtual void mapButton(Button b,int i)=0;
+	virtual void Update()=0;
     // ...
 };

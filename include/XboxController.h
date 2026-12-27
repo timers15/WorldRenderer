@@ -45,7 +45,7 @@ public:
         return it != axisMap.end() ? axes[it->second] : 0.0f;
     }
 
-    void Update() {
+    void Update() override {
         axes.fill(0.0f);
         buttons.fill(false);
 
