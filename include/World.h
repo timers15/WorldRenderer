@@ -36,6 +36,7 @@ public:
     float x = 0, y = 0, z = 0;
     Quat rot;
     float scale = 1.0f;
+	virtual void Think(float dt) {};
 };
 
 class World {
@@ -52,6 +53,11 @@ public:
 
     void Clear() { objects.clear(); }
     size_t Count() const { return objects.size(); }
+void Think(float dt) {
+    for (auto& obj : objects) {
+        obj->Think(dt);
+    }
+}
 
 private:
     std::vector<std::unique_ptr<Object>> objects;
