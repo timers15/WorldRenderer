@@ -14,6 +14,10 @@
 class GlbMesh : public Object {
 public:
     explicit GlbMesh(const std::string& path) {
+        Load(path);
+    }
+
+    virtual bool Load(const std::string& path) {
         tinygltf::TinyGLTF loader;
         std::string err, warn;
         bool ok = loader.LoadBinaryFromFile(&model, &err, &warn, path);
@@ -21,13 +25,14 @@ public:
         if (!err.empty())  std::cerr << "glTF error: " << err << "\n";
         if (!ok) {
             std::cerr << "Failed to load GLB: " << path << "\n";
-            return;
+            return false;
         }
         loaded = true;
         LoadTextures();
         std::cout << "Loaded GLB: " << path
                   << " (" << model.meshes.size() << " meshes, "
                   << textures.size() << " textures)\n";
+        return true;
     }
 
     ~GlbMesh() {
@@ -46,18 +51,21 @@ public:
                 if (prim.mode != TINYGLTF_MODE_TRIANGLES) continue;
 
                 GLuint tex = 0;
+                float r = 0.7f, g = 0.8f, b = 0.9f;
                 if (prim.material >= 0) {
                     const auto& mat = model.materials[prim.material];
                     int texIndex = mat.pbrMetallicRoughness.baseColorTexture.index;
                     if (texIndex >= 0 && textures.count(texIndex))
                         tex = textures[texIndex];
+                    const auto& f = mat.pbrMetallicRoughness.baseColorFactor;
+                    if (f.size() >= 3) { r = f[0]; g = f[1]; b = f[2]; }
                 }
                 if (tex) {
                     glBindTexture(GL_TEXTURE_2D, tex);
                     glColor3f(1, 1, 1);
                 } else {
                     glBindTexture(GL_TEXTURE_2D, 0);
-                    glColor3f(0.7f, 0.8f, 0.9f);
+                    glColor3f(r, g, b);
                 }
 
                 const auto& posAcc = model.accessors[prim.attributes.at("POSITION")];
