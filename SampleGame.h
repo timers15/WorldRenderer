@@ -4,14 +4,15 @@
 #include "GlbMesh.h"
 #include "ExampleObjects.h"
 #include "Hull.h"
+#include "CWIS.h"
 
 class SampleGame : public WorldLoader {
 public:
     void Load(World& world) override {
         world.Add(std::make_unique<CornflowerClear>());
 
-        auto mesh = std::make_unique<Hull>();
-        mesh->scale = 1.0f;
+        auto mesh = std::make_unique<CWIS>();
+        mesh->scale = 5.0f;
         playerShip = mesh.get();
         world.Add(std::move(mesh));
 
