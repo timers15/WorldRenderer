@@ -12,8 +12,8 @@ public:
 
         auto mesh = std::make_unique<Hull>();
         mesh->scale = 1.0f;
-        playerMesh = mesh.get();
 	world.Add(std::move(mesh));
+	playerShip=mesh;
 
 /*
 	auto child=std::make_unique<GlbMesh>("assets/model.glb");
@@ -25,8 +25,8 @@ public:
 */
     }
 
-    GlbMesh* GetPlayerMesh() const { return playerMesh; }
+    Object* GetPlayerShip() const { return playerShip; }
 
 private:
-    GlbMesh* playerMesh = nullptr;
+    Object* playerShip = nullptr;
 };

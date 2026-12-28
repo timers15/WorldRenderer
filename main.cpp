@@ -46,7 +46,7 @@ int main() {
 	SampleGame loader;
 loader.Load(world);
     XboxController controller;
-	SampleGameLogic logic(world,controller,loader.GetPlayerMesh());
+	SampleGameLogic logic(world,controller,loader.GetPlayerShip());
 
     std::cout << "World has " << world.Count() << " objects.\n";
     std::cout << "Left stick: move | Right stick: rotate\n";

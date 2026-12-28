@@ -5,8 +5,8 @@
 
 class SampleGameLogic : public GameLogic {
 public:
-    SampleGameLogic(World& world, IGameController& controller, GlbMesh* mesh)
-        : GameLogic(world, controller), mesh(mesh) {}
+    SampleGameLogic(World& world, IGameController& controller, Object* mesh)
+        : GameLogic(world, controller), mesh) {}
 
     void Update(float dt) override {
         controller.Update();

@@ -7,6 +7,6 @@ public:
     Hull() {
 	//load and add glbmesh here	
 	auto mesh=std::make_unique<GlbMesh>("assets/hull.glb");
-	Add(mesh);
+	AddChild(std::move(mesh));
 	}
 };
