@@ -3,5 +3,6 @@
 #include "GlbMesh.h"
 class Hull : public GlbMesh {
 public:
-    Hull() : GlbMesh("../assets/hull.glb") {}
+	
+    Hull() : GlbMesh("assets/hull.glb") {}
 };
