@@ -1,8 +1,12 @@
 #pragma once
 
+#include "World.h"
 #include "GlbMesh.h"
-class Hull : public GlbMesh {
+class Hull : public Object {
 public:
-	
-    Hull() : GlbMesh("assets/hull.glb") {}
+    Hull() {
+	//load and add glbmesh here	
+	auto mesh=std::make_unique<GlbMesh>("assets/hull.glb");
+	Add(mesh);
+	}
 };
