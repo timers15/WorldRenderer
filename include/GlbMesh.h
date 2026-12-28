@@ -39,21 +39,6 @@ public:
     void Render() override {
         if (!loaded) return;
 
-        glPushMatrix();
-        glTranslatef(x, y, z);
-
-        // Quaternion to matrix
-        float w = rot.w, xq = rot.x, yq = rot.y, zq = rot.z;
-        float m[16] = {
-            1 - 2*(yq*yq + zq*zq),  2*(xq*yq - w*zq),      2*(xq*zq + w*yq),      0,
-            2*(xq*yq + w*zq),      1 - 2*(xq*xq + zq*zq),  2*(yq*zq - w*xq),      0,
-            2*(xq*zq - w*yq),      2*(yq*zq + w*xq),      1 - 2*(xq*xq + yq*yq),  0,
-            0,                      0,                      0,                      1
-        };
-        glMultMatrixf(m);
-
-        glScalef(scale, scale, scale);
-
         glEnable(GL_TEXTURE_2D);
 
         for (const auto& mesh : model.meshes) {
@@ -128,7 +113,6 @@ public:
 
         glBindTexture(GL_TEXTURE_2D, 0);
         glDisable(GL_TEXTURE_2D);
-        glPopMatrix();
     }
 
     bool Loaded() const { return loaded; }

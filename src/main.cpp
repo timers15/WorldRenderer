@@ -14,11 +14,11 @@ void Setup3D() {
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
     float aspect = 1280.0f / 720.0f;
-    glFrustum(-aspect, aspect, -1.0, 1.0, 1.5, 20.0);
+    glFrustum(-aspect, aspect, -1.0, 1.0, 1.5, 100.0);
 
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glTranslatef(0.0f, 0.0f, -4.0f);
+    glTranslatef(0.0f, 0.0f, -20.0f);
 }
 
 int main() {
