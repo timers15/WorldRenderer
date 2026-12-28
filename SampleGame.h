@@ -12,8 +12,8 @@ public:
 
         auto mesh = std::make_unique<Hull>();
         mesh->scale = 1.0f;
-	world.Add(std::move(mesh));
-	playerShip=mesh;
+        playerShip = mesh.get();
+        world.Add(std::move(mesh));
 
 /*
 	auto child=std::make_unique<GlbMesh>("assets/model.glb");

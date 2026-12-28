@@ -1,14 +1,14 @@
-// SampleGameLogic.h
 #pragma once
 #include "GameLogic.h"
-#include "GlbMesh.h"
+#include "World.h"
 
 class SampleGameLogic : public GameLogic {
 public:
     SampleGameLogic(World& world, IGameController& controller, Object* mesh)
-        : GameLogic(world, controller), mesh) {}
+        : GameLogic(world, controller), mesh(mesh) {}
 
     void Update(float dt) override {
+        if (!mesh) return;
         controller.Update();
 
         const float moveSpeed = 2.0f;
@@ -28,5 +28,5 @@ public:
     }
 
 private:
-    GlbMesh* mesh;
+    Object* mesh;
 };

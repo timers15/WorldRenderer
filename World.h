@@ -32,7 +32,7 @@ struct Quat {
 class Object {
 public:
     virtual ~Object() = default;
-    virtual void Render() = 0;
+    virtual void Render() {}
     virtual void Think(float dt) {}
 
     float x = 0, y = 0, z = 0;
@@ -41,14 +41,10 @@ public:
 
     Object* parent = nullptr;
     std::vector<std::unique_ptr<Object>> children;
-template<typename T>
-void AddChild(std::unique_ptr<T> child) {
-    static_assert(std::is_base_of<Object, T>::value, "T must derive from Object");
-    child->parent = this;
-    children.push_back(std::move(child));
-}
 
-    void AddChild(std::unique_ptr<Object> child) {
+    template<typename T>
+    void AddChild(std::unique_ptr<T> child) {
+        static_assert(std::is_base_of<Object, T>::value, "T must derive from Object");
         child->parent = this;
         children.push_back(std::move(child));
     }

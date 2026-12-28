@@ -1,96 +1,69 @@
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 0e88676..21c4e96 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -9,10 +9,9 @@ find_package(OpenGL REQUIRED)
- find_package(glfw3 REQUIRED)
+diff --git a/Hull.h b/Hull.h
+index 927dcf8..0fbca2c 100644
+--- a/Hull.h
++++ b/Hull.h
+@@ -1,12 +1,15 @@
+ #pragma once
+-
+ #include "World.h"
+ #include "GlbMesh.h"
++
+ class Hull : public Object {
+ public:
+     Hull() {
+-	//load and add glbmesh here	
+-	auto mesh=std::make_unique<GlbMesh>("assets/hull.glb");
+-	AddChild(std::move(mesh));
+-	}
++        auto mesh = std::make_unique<GlbMesh>("assets/hull.glb");
++        AddChild(std::move(mesh));
++    }
++
++    void Render() override {
++        // children are rendered by RenderAll
++    }
+ };
+diff --git a/SampleGame.h b/SampleGame.h
+index f7e6130..c357eb3 100644
+--- a/SampleGame.h
++++ b/SampleGame.h
+@@ -12,8 +12,8 @@ public:
  
- add_executable(WorldRenderer
--    src/main.cpp
-+    main.cpp
- )
+         auto mesh = std::make_unique<Hull>();
+         mesh->scale = 1.0f;
+-	world.Add(std::move(mesh));
+-	playerShip=mesh;
++        playerShip = mesh.get();
++        world.Add(std::move(mesh));
  
--target_include_directories(WorldRenderer PRIVATE include)
- target_link_libraries(WorldRenderer PRIVATE OpenGL::GL glfw)
+ /*
+ 	auto child=std::make_unique<GlbMesh>("assets/model.glb");
+diff --git a/SampleGameLogic.h b/SampleGameLogic.h
+index 4cd7ff5..78ecc12 100644
+--- a/SampleGameLogic.h
++++ b/SampleGameLogic.h
+@@ -1,14 +1,14 @@
+-// SampleGameLogic.h
+ #pragma once
+ #include "GameLogic.h"
+-#include "GlbMesh.h"
++#include "World.h"
  
- # Optional: install
-diff --git a/include/ExampleObjects.h b/ExampleObjects.h
-similarity index 100%
-rename from include/ExampleObjects.h
-rename to ExampleObjects.h
-diff --git a/include/GameLogic.h b/GameLogic.h
-similarity index 100%
-rename from include/GameLogic.h
-rename to GameLogic.h
-diff --git a/include/GlbMesh.h b/GlbMesh.h
-similarity index 100%
-rename from include/GlbMesh.h
-rename to GlbMesh.h
-diff --git a/include/IGameController.h b/IGameController.h
-similarity index 100%
-rename from include/IGameController.h
-rename to IGameController.h
-diff --git a/Makefile b/Makefile
-index d28610b..e5ee23d 100644
---- a/Makefile
-+++ b/Makefile
-@@ -8,10 +8,10 @@ headers: #tiny_gltf
+ class SampleGameLogic : public GameLogic {
+ public:
+     SampleGameLogic(World& world, IGameController& controller, Object* mesh)
+-        : GameLogic(world, controller), mesh) {}
++        : GameLogic(world, controller), mesh(mesh) {}
  
- tiny_gltf:
- 	@mkdir -p include
--	curl -L -o include/tiny_gltf.h https://raw.githubusercontent.com/syoyo/tinygltf/v2.9.7/tiny_gltf.h
--	curl -L -o include/json.hpp https://raw.githubusercontent.com/nlohmann/json/develop/single_include/nlohmann/json.hpp
--	curl -L -o include/stb_image.h https://raw.githubusercontent.com/nothings/stb/master/stb_image.h
--	curl -L -o include/stb_image_write.h https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
-+	curl -L -o tiny_gltf.h https://raw.githubusercontent.com/syoyo/tinygltf/v2.9.7/tiny_gltf.h
-+	curl -L -o json.hpp https://raw.githubusercontent.com/nlohmann/json/develop/single_include/nlohmann/json.hpp
-+	curl -L -o stb_image.h https://raw.githubusercontent.com/nothings/stb/master/stb_image.h
-+	curl -L -o stb_image_write.h https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
+     void Update(float dt) override {
++        if (!mesh) return;
+         controller.Update();
  
- build: headers
- 	@mkdir -p build
-@@ -21,7 +21,7 @@ test: build
- 	@build/WorldRenderer
+         const float moveSpeed = 2.0f;
+@@ -28,5 +28,5 @@ public:
+     }
  
- edit:
--	gvim Makefile CMakeLists.txt src/*.cpp include/*.h
-+	gvim Makefile CMakeLists.txt *.cpp *.h
- 
- clean:
- 	rm -rf build
-diff --git a/include/SampleGame.h b/SampleGame.h
-similarity index 100%
-rename from include/SampleGame.h
-rename to SampleGame.h
-diff --git a/include/SampleGameLogic.h b/SampleGameLogic.h
-similarity index 100%
-rename from include/SampleGameLogic.h
-rename to SampleGameLogic.h
-diff --git a/include/World.h b/World.h
-similarity index 100%
-rename from include/World.h
-rename to World.h
-diff --git a/include/WorldLoader.h b/WorldLoader.h
-similarity index 100%
-rename from include/WorldLoader.h
-rename to WorldLoader.h
-diff --git a/include/XboxController.h b/XboxController.h
-similarity index 100%
-rename from include/XboxController.h
-rename to XboxController.h
-diff --git a/src/main.cpp b/main.cpp
-similarity index 100%
-rename from src/main.cpp
-rename to main.cpp
-diff --git a/include/stb_image.h b/stb_image.h
-similarity index 100%
-rename from include/stb_image.h
-rename to stb_image.h
-diff --git a/include/stb_image_write.h b/stb_image_write.h
-similarity index 100%
-rename from include/stb_image_write.h
-rename to stb_image_write.h
-diff --git a/include/tiny_gltf.h b/tiny_gltf.h
-similarity index 100%
-rename from include/tiny_gltf.h
-rename to tiny_gltf.h
+ private:
+-    GlbMesh* mesh;
++    Object* mesh;
+ };
