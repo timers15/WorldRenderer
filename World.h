@@ -38,6 +38,18 @@ public:
     float x = 0, y = 0, z = 0;
     Quat rot;
     float scale = 1.0f;
+    Quat modelAxis;
+
+    void SetModelAxis(float yawDeg, float pitchDeg, float rollDeg) {
+        float y = yawDeg   * 0.0174533f;
+        float p = pitchDeg * 0.0174533f;
+        float r = rollDeg  * 0.0174533f;
+        Quat qy = Quat::FromAxisAngle(0, 1, 0, y);
+        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
+        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
+        modelAxis = qy * qp * qr;
+        modelAxis.Normalize();
+    }
 
     // Absolute (degrees)
     void SetYawPitchRoll(float yawDeg, float pitchDeg, float rollDeg) {
@@ -107,7 +119,8 @@ protected:
     void ApplyLocalTransform() {
         glTranslatef(x, y, z);
 
-        float w = rot.w, xq = rot.x, yq = rot.y, zq = rot.z;
+        Quat q = rot * modelAxis;
+        float w = q.w, xq = q.x, yq = q.y, zq = q.z;
         float m[16] = {
             1 - 2*(yq*yq + zq*zq),  2*(xq*yq - w*zq),      2*(xq*zq + w*yq),      0,
             2*(xq*yq + w*zq),      1 - 2*(xq*xq + zq*zq),  2*(yq*zq - w*xq),      0,

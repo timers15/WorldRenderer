@@ -11,8 +11,10 @@ public:
         world.Add(std::make_unique<CornflowerClear>());
 
         auto mesh = std::make_unique<Ship>();
-        mesh->scale = 1.0f;
         playerShip = mesh.get();
+	playerShip->scale=1.0f;
+	playerShip->Yaw(90);
+	playerShip->y=-4;
         world.Add(std::move(mesh));
 
 /*

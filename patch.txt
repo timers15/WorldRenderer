@@ -1,12 +1,12 @@
 diff --git a/World.h b/World.h
-index bc4a865..163eabb 100644
+index af51c18..964f281 100644
 --- a/World.h
 +++ b/World.h
 @@ -38,6 +38,18 @@ public:
      float x = 0, y = 0, z = 0;
      Quat rot;
      float scale = 1.0f;
-+    Quat modelAxis;   // correction so model axes match logical axes
++    Quat modelAxis;
 +
 +    void SetModelAxis(float yawDeg, float pitchDeg, float rollDeg) {
 +        float y = yawDeg   * 0.0174533f;
@@ -19,9 +19,9 @@ index bc4a865..163eabb 100644
 +        modelAxis.Normalize();
 +    }
  
-     Object* parent = nullptr;
-     std::vector<std::unique_ptr<Object>> children;
-@@ -66,7 +78,8 @@ protected:
+     // Absolute (degrees)
+     void SetYawPitchRoll(float yawDeg, float pitchDeg, float rollDeg) {
+@@ -107,7 +119,8 @@ protected:
      void ApplyLocalTransform() {
          glTranslatef(x, y, z);
  
