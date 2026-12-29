@@ -18,6 +18,7 @@ public:
         //c->y = 1.2f;
 	//c->x=-0.8;
 	c->Yaw(90.0);
+	c->setCenter(90.0);
 	float x,y,z;
 	if (hull->GetMarker("starCWISBase",x,y,z)) {
 		c->x=x;
@@ -33,6 +34,7 @@ public:
         c = std::make_unique<CWIS>();
         c->scale = 1.0f;
 	c->Yaw(270.0);
+	c->setCenter(270.0);
 	c->x=-x;
 	c->y=y;
 	c->z=z;

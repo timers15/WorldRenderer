@@ -26,6 +26,9 @@ public:
 		arcLeft=ld;
 		arcRight=rd;
 	}
+	void setCenter(float c) {
+		center=c;
+	}
 
 	void roll(bool f) {
 		rolled=f;
@@ -33,9 +36,13 @@ public:
 
 	void Think(float dt) override {
 		if (rolled) {
-			float d=turret->GetPitch();
-			if (d<89.8) {
-			}
+			turret->SetPitch(89.9);		
+			setCLR(center,0,360.0);
+		} else {
+			turret->SetPitch(0);
+			setCLR(center,center-89,center+89);
 		}
+
+		
 	}
 };
