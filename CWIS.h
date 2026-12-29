@@ -32,6 +32,10 @@ public:
 	}
 
 	void Think(float dt) override {
-			turret->SetPitch(89);
+		if (rolled) {
+			float d=turret->GetPitch();
+			if (d<89.8) {
+			}
+		}
 	}
 };
