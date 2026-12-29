@@ -25,3 +25,11 @@ edit:
 
 clean:
 	rm -rf build
+
+
+debug: build 
+	- echo "set args $(ARGS) " >gdb.txt
+	#- echo "break Barf.cpp:54" >>gdb.txt
+	- echo "run" >>gdb.txt
+	- cd build && gdb -x ../gdb.txt ./WorldRenderer
+

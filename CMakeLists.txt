@@ -3,6 +3,7 @@ project(WorldRenderer LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_BUILD_TYPE Debug)
 
 # Find packages
 find_package(OpenGL REQUIRED)

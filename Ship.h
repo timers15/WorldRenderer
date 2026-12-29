@@ -18,10 +18,11 @@ public:
 	//c->x=-0.8;
 	c->Yaw(-90.0);
 	float x,y,z;
-	if (c->GetMarker("starCWISBase",x,y,z)) {
+	if (hull->GetMarker("starCWISBase",x,y,z)) {
 		c->x=x;
 		c->y=y;
 		c->z=z;
+		
 	} else {
 		printf("no star CWIS base position\n");
 	}
