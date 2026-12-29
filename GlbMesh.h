@@ -39,8 +39,10 @@ bool GetNodePosition(const std::string& name, float& x, float& y, float& z) cons
 }
 // in GlbMesh
 bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
-    return GetNodePosition(name, x, y, z);
-}
+        if (GetNodePosition(name, x, y, z))
+            return true;
+        return Object::GetMarker(name, x, y, z);
+    }
     explicit GlbMesh(const std::string& path) {
         Load(path);
     }

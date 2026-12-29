@@ -16,7 +16,7 @@ public:
         c->scale = 1.0f;
         //c->y = 1.2f;
 	//c->x=-0.8;
-	c->Yaw(-90.0);
+	c->Yaw(90.0);
 	float x,y,z;
 	if (hull->GetMarker("starCWISBase",x,y,z)) {
 		c->x=x;

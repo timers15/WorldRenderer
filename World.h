@@ -42,8 +42,12 @@ public:
 
 // in Object
 virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
-    return false;   // default: no markers
-}
+        for (auto& child : children) {
+            if (child->GetMarker(name, x, y, z))
+                return true;
+        }
+        return false;
+    }
 
 
     void SetModelAxis(float yawDeg, float pitchDeg, float rollDeg) {
