@@ -1,69 +1,33 @@
-diff --git a/Hull.h b/Hull.h
-index 927dcf8..0fbca2c 100644
---- a/Hull.h
-+++ b/Hull.h
-@@ -1,12 +1,15 @@
- #pragma once
--
- #include "World.h"
- #include "GlbMesh.h"
+diff --git a/World.h b/World.h
+index bc4a865..163eabb 100644
+--- a/World.h
++++ b/World.h
+@@ -38,6 +38,18 @@ public:
+     float x = 0, y = 0, z = 0;
+     Quat rot;
+     float scale = 1.0f;
++    Quat modelAxis;   // correction so model axes match logical axes
 +
- class Hull : public Object {
- public:
-     Hull() {
--	//load and add glbmesh here	
--	auto mesh=std::make_unique<GlbMesh>("assets/hull.glb");
--	AddChild(std::move(mesh));
--	}
-+        auto mesh = std::make_unique<GlbMesh>("assets/hull.glb");
-+        AddChild(std::move(mesh));
++    void SetModelAxis(float yawDeg, float pitchDeg, float rollDeg) {
++        float y = yawDeg   * 0.0174533f;
++        float p = pitchDeg * 0.0174533f;
++        float r = rollDeg  * 0.0174533f;
++        Quat qy = Quat::FromAxisAngle(0, 1, 0, y);
++        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
++        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
++        modelAxis = qy * qp * qr;
++        modelAxis.Normalize();
 +    }
-+
-+    void Render() override {
-+        // children are rendered by RenderAll
-+    }
- };
-diff --git a/SampleGame.h b/SampleGame.h
-index f7e6130..c357eb3 100644
---- a/SampleGame.h
-+++ b/SampleGame.h
-@@ -12,8 +12,8 @@ public:
  
-         auto mesh = std::make_unique<Hull>();
-         mesh->scale = 1.0f;
--	world.Add(std::move(mesh));
--	playerShip=mesh;
-+        playerShip = mesh.get();
-+        world.Add(std::move(mesh));
+     Object* parent = nullptr;
+     std::vector<std::unique_ptr<Object>> children;
+@@ -66,7 +78,8 @@ protected:
+     void ApplyLocalTransform() {
+         glTranslatef(x, y, z);
  
- /*
- 	auto child=std::make_unique<GlbMesh>("assets/model.glb");
-diff --git a/SampleGameLogic.h b/SampleGameLogic.h
-index 4cd7ff5..78ecc12 100644
---- a/SampleGameLogic.h
-+++ b/SampleGameLogic.h
-@@ -1,14 +1,14 @@
--// SampleGameLogic.h
- #pragma once
- #include "GameLogic.h"
--#include "GlbMesh.h"
-+#include "World.h"
- 
- class SampleGameLogic : public GameLogic {
- public:
-     SampleGameLogic(World& world, IGameController& controller, Object* mesh)
--        : GameLogic(world, controller), mesh) {}
-+        : GameLogic(world, controller), mesh(mesh) {}
- 
-     void Update(float dt) override {
-+        if (!mesh) return;
-         controller.Update();
- 
-         const float moveSpeed = 2.0f;
-@@ -28,5 +28,5 @@ public:
-     }
- 
- private:
--    GlbMesh* mesh;
-+    Object* mesh;
- };
+-        float w = rot.w, xq = rot.x, yq = rot.y, zq = rot.z;
++        Quat q = rot * modelAxis;
++        float w = q.w, xq = q.x, yq = q.y, zq = q.z;
+         float m[16] = {
+             1 - 2*(yq*yq + zq*zq),  2*(xq*yq - w*zq),      2*(xq*zq + w*yq),      0,
+             2*(xq*yq + w*zq),      1 - 2*(xq*xq + zq*zq),  2*(yq*zq - w*xq),      0,

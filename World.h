@@ -39,6 +39,47 @@ public:
     Quat rot;
     float scale = 1.0f;
 
+    // Absolute (degrees)
+    void SetYawPitchRoll(float yawDeg, float pitchDeg, float rollDeg) {
+        float y = yawDeg   * 0.0174533f;
+        float p = pitchDeg * 0.0174533f;
+        float r = rollDeg  * 0.0174533f;
+        Quat qy = Quat::FromAxisAngle(0, 1, 0, y);
+        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
+        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
+        rot = qy * qp * qr;
+        rot.Normalize();
+    }
+    void SetYaw(float deg)   { SetYawPitchRoll(deg, GetPitch(), GetRoll()); }
+    void SetPitch(float deg) { SetYawPitchRoll(GetYaw(), deg, GetRoll()); }
+    void SetRoll(float deg)  { SetYawPitchRoll(GetYaw(), GetPitch(), deg); }
+
+    // Incremental (degrees)
+    void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
+    void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
+    void Roll(float deg)  { RotateLocal(0, 0, 1, deg * 0.0174533f); }
+
+    void RotateLocal(float ax, float ay, float az, float rad) {
+        Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
+        rot = rot * q;
+        rot.Normalize();
+    }
+
+    // Getters (degrees)
+    float GetYaw() const {
+        return std::atan2(2*(rot.w*rot.y + rot.x*rot.z),
+                          1 - 2*(rot.y*rot.y + rot.z*rot.z)) * 57.2958f;
+    }
+    float GetPitch() const {
+        float sp = 2*(rot.w*rot.x - rot.y*rot.z);
+        if (sp > 1) sp = 1; else if (sp < -1) sp = -1;
+        return std::asin(sp) * 57.2958f;
+    }
+    float GetRoll() const {
+        return std::atan2(2*(rot.w*rot.z + rot.x*rot.y),
+                          1 - 2*(rot.x*rot.x + rot.z*rot.z)) * 57.2958f;
+    }
+
     Object* parent = nullptr;
     std::vector<std::unique_ptr<Object>> children;
 
