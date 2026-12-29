@@ -5,7 +5,8 @@
 
 class Ship : public Object {
     Hull* hull = nullptr;
-    CWIS* portCWIS = nullptr;
+    CWIS* starCWIS = nullptr;
+	CWIS *portCWIS=nullptr;
 public:
     Ship() {
         auto h = std::make_unique<Hull>();
@@ -24,8 +25,18 @@ public:
 		c->z=z;
 		
 	} else {
-		printf("no star CWIS base position\n");
+		printf("no CWIS Base marker\n");
+		exit(1);
 	}
+        starCWIS = c.get();
+        AddChild(std::move(c));
+        c = std::make_unique<CWIS>();
+        c->scale = 1.0f;
+	c->Yaw(270.0);
+	c->x=-x;
+	c->y=y;
+	c->z=z;
+		
         portCWIS = c.get();
         AddChild(std::move(c));
     }

@@ -11,6 +11,7 @@ find_package(glfw3 REQUIRED)
 
 add_executable(WorldRenderer
     main.cpp
+	Timer.cpp
 )
 
 target_link_libraries(WorldRenderer PRIVATE OpenGL::GL glfw)
