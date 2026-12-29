@@ -13,6 +13,34 @@
 
 class GlbMesh : public Object {
 public:
+
+// Returns the node index, or -1 if not found
+int operator[](const std::string& name) const {
+    for (size_t i = 0; i < model.nodes.size(); ++i) {
+        if (model.nodes[i].name == name)
+            return static_cast<int>(i);
+    }
+    return -1;
+}
+
+// Optional: get the translation of a named node
+bool GetNodePosition(const std::string& name, float& x, float& y, float& z) const {
+    int idx = (*this)[name];
+    if (idx < 0) return false;
+    const auto& node = model.nodes[idx];
+    if (node.translation.size() >= 3) {
+        x = node.translation[0];
+        y = node.translation[1];
+        z = node.translation[2];
+        return true;
+    }
+    x = y = z = 0;
+    return true;
+}
+// in GlbMesh
+bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
+    return GetNodePosition(name, x, y, z);
+}
     explicit GlbMesh(const std::string& path) {
         Load(path);
     }

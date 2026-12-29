@@ -14,7 +14,17 @@ public:
 
         auto c = std::make_unique<CWIS>();
         c->scale = 1.0f;
-        c->y = 1.2f;
+        //c->y = 1.2f;
+	//c->x=-0.8;
+	c->Yaw(-90.0);
+	float x,y,z;
+	if (c->GetMarker("starCWISBase",x,y,z)) {
+		c->x=x;
+		c->y=y;
+		c->z=z;
+	} else {
+		printf("no star CWIS base position\n");
+	}
         portCWIS = c.get();
         AddChild(std::move(c));
     }

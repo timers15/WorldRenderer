@@ -40,6 +40,12 @@ public:
     float scale = 1.0f;
     Quat modelAxis;
 
+// in Object
+virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+    return false;   // default: no markers
+}
+
+
     void SetModelAxis(float yawDeg, float pitchDeg, float rollDeg) {
         float y = yawDeg   * 0.0174533f;
         float p = pitchDeg * 0.0174533f;
