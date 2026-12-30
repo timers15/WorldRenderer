@@ -9,6 +9,7 @@
 #include "GlbMesh.h"
 #include "SampleGame.h"
 #include "SampleGameLogic.h"
+#include "KeyboardController.h"
 
 void Setup3D() {
     glMatrixMode(GL_PROJECTION);
@@ -49,7 +50,8 @@ int main() {
 	SampleGame loader;
 loader.Load(world);
     XboxController controller;
-	SampleGameLogic logic(world,controller,loader.GetPlayerShip());
+	KeyboardController keys(window);
+	SampleGameLogic logic(world,keys,loader.GetPlayerShip());
 	
 
     std::cout << "World has " << world.Count() << " objects.\n";
