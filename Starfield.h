@@ -1,0 +1,62 @@
+#pragma once
+#include "World.h"
+#include <string>
+
+// Simple top-down starfield quad that tiles a texture
+class Starfield : public Object {
+public:
+    explicit Starfield(const std::string& texturePath, float size = 100.0f, float tile = 4.0f)
+        : size(size), tile(tile)
+    {
+        LoadTexture(texturePath);
+    }
+
+    void Render() override {
+        if (!tex) return;
+
+        glDisable(GL_DEPTH_TEST);
+        glDepthMask(GL_FALSE);
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, tex);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+        glColor3f(1, 1, 1);
+
+        float s = size * 0.5f;
+        glBegin(GL_QUADS);
+        glTexCoord2f(0,    0);    glVertex3f(-s, -s, z);
+        glTexCoord2f(tile, 0);    glVertex3f( s, -s, z);
+        glTexCoord2f(tile, tile); glVertex3f( s,  s, z);
+        glTexCoord2f(0,    tile); glVertex3f(-s,  s, z);
+        glEnd();
+
+        glBindTexture(GL_TEXTURE_2D, 0);
+        glDepthMask(GL_TRUE);
+        glEnable(GL_DEPTH_TEST);
+    }
+
+    void SetTile(float t) { tile = t; }
+    void SetSize(float s) { size = s; }
+
+private:
+    GLuint tex = 0;
+    float size;
+    float tile;
+
+    void LoadTexture(const std::string& path) {
+        // Use stb_image (already in the project)
+        int w, h, comp;
+        unsigned char* data = stbi_load(path.c_str(), &w, &h, &comp, 4);
+        if (!data) {
+            std::cerr << "Starfield: failed to load " << path << "\n";
+            return;
+        }
+        glGenTextures(1, &tex);
+        glBindTexture(GL_TEXTURE_2D, tex);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glBindTexture(GL_TEXTURE_2D, 0);
+        stbi_image_free(data);
+    }
+};

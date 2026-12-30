@@ -4,11 +4,17 @@
 #include "GlbMesh.h"
 #include "ExampleObjects.h"
 #include "Ship.h"
+#include "Starfield.h"
 
 class SampleGame : public WorldLoader {
 public:
     void Load(World& world) override {
-        world.Add(std::make_unique<CornflowerClear>());
+		auto stars = std::make_unique<Starfield>("assets/stars.png", 200.0f, 8.0f);
+		stars->z = -20.0f;   // behind the action
+		
+		world.Add(std::move(stars));
+
+        //world.Add(std::make_unique<CornflowerClear>());
 
         auto mesh = std::make_unique<Ship>();
         playerShip = mesh.get();
