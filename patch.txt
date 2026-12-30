@@ -1,21 +1,13 @@
 diff --git a/Starfield.h b/Starfield.h
-index d437f39..512767c 100644
+index 740b3aa..512767c 100644
 --- a/Starfield.h
 +++ b/Starfield.h
-@@ -23,11 +23,12 @@ public:
+@@ -23,7 +23,7 @@ public:
          glColor3f(1, 1, 1);
  
          float s = size * 0.5f;
+-        float zz = (z == 0.0f) ? -10.0f : z;   // default behind camera
 +        float zz = -10.0f;   // below the ship (Z is up)
          glBegin(GL_QUADS);
--        glTexCoord2f(0,    0);    glVertex3f(-s, -s, z);
--        glTexCoord2f(tile, 0);    glVertex3f( s, -s, z);
--        glTexCoord2f(tile, tile); glVertex3f( s,  s, z);
--        glTexCoord2f(0,    tile); glVertex3f(-s,  s, z);
-+        glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
-+        glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
-+        glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
-+        glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
-         glEnd();
- 
-         glBindTexture(GL_TEXTURE_2D, 0);
+         glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
+         glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);

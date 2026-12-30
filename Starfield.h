@@ -1,6 +1,9 @@
 #pragma once
 #include "World.h"
 #include <string>
+#define GL_GLEXT_PROTOTYPES
+#include <GL/gl.h>
+#include <GL/glext.h>
 
 // Simple top-down starfield quad that tiles a texture
 class Starfield : public Object {
@@ -22,15 +25,15 @@ public:
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
         glColor3f(1, 1, 1);
 
-        float s = size * 0.5f;
-        float zz = (z == 0.0f) ? -10.0f : z;   // default behind camera
-        glBegin(GL_QUADS);
-        glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
-        glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
-        glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
-        glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
-        glEnd();
 
+float s = size * 0.5f;
+float yy = -30.0f;   // behind the ship (Y is forward)
+glBegin(GL_QUADS);
+glTexCoord2f(0,    0);    glVertex3f(-s, yy, -s);
+glTexCoord2f(tile, 0);    glVertex3f( s, yy, -s);
+glTexCoord2f(tile, tile); glVertex3f( s, yy,  s);
+glTexCoord2f(0,    tile); glVertex3f(-s, yy,  s);
+glEnd();
         glBindTexture(GL_TEXTURE_2D, 0);
         glDepthMask(GL_TRUE);
         glEnable(GL_DEPTH_TEST);
@@ -52,12 +55,16 @@ private:
             std::cerr << "Starfield: failed to load " << path << "\n";
             return;
         }
-        glGenTextures(1, &tex);
-        glBindTexture(GL_TEXTURE_2D, tex);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        glBindTexture(GL_TEXTURE_2D, 0);
-        stbi_image_free(data);
+glGenTextures(1, &tex);
+glBindTexture(GL_TEXTURE_2D, tex);
+glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+
+// filtering + mipmaps
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+glGenerateMipmap(GL_TEXTURE_2D);
+
+glBindTexture(GL_TEXTURE_2D, 0);
+stbi_image_free(data);
     }
 };
