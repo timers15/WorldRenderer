@@ -16,14 +16,14 @@ void mapButton(Button b, int i) override {
 }
     explicit KeyboardController(GLFWwindow* win) : window(win) {
         // default mapping (change to taste)
-        mapAxis(Axis::LeftX,  GLFW_KEY_A);          // negative
-        mapAxis(Axis::LeftX,  GLFW_KEY_D, true);    // positive
-        mapAxis(Axis::LeftY,  GLFW_KEY_W);
-        mapAxis(Axis::LeftY,  GLFW_KEY_S, true);
-        mapAxis(Axis::RightX, GLFW_KEY_LEFT);
-        mapAxis(Axis::RightX, GLFW_KEY_RIGHT, true);
-        mapAxis(Axis::RightY, GLFW_KEY_UP);
-        mapAxis(Axis::RightY, GLFW_KEY_DOWN, true);
+        mapAxisKey(Axis::LeftX,  GLFW_KEY_A);          // negative
+        mapAxisKey(Axis::LeftX,  GLFW_KEY_D, true);    // positive
+        mapAxisKey(Axis::LeftY,  GLFW_KEY_W);
+        mapAxisKey(Axis::LeftY,  GLFW_KEY_S, true);
+        mapAxisKey(Axis::RightX, GLFW_KEY_LEFT);
+        mapAxisKey(Axis::RightX, GLFW_KEY_RIGHT, true);
+        mapAxisKey(Axis::RightY, GLFW_KEY_UP);
+        mapAxisKey(Axis::RightY, GLFW_KEY_DOWN, true);
     }
 
     bool IsPressed(Button b) const override {
@@ -56,7 +56,7 @@ private:
     std::unordered_map<Axis, int> axisNeg;
     std::unordered_map<Axis, int> axisPos;
 
-    void mapAxis(Axis a, int key, bool positive = false) {
+    void mapAxisKey(Axis a, int key, bool positive = false) {
         if (positive) axisPos[a] = key;
         else          axisNeg[a] = key;
     }

@@ -1,36 +1,36 @@
-diff --git a/GlbMesh.h b/GlbMesh.h
-index 73dd950..53d1848 100644
---- a/GlbMesh.h
-+++ b/GlbMesh.h
-@@ -39,8 +39,10 @@ bool GetNodePosition(const std::string& name, float& x, float& y, float& z) cons
+diff --git a/KeyboardController.h b/KeyboardController.h
+index 9d98570..a2b29ca 100644
+--- a/KeyboardController.h
++++ b/KeyboardController.h
+@@ -16,14 +16,14 @@ void mapButton(Button b, int i) override {
  }
- // in GlbMesh
- bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
--    return GetNodePosition(name, x, y, z);
--}
-+        if (GetNodePosition(name, x, y, z))
-+            return true;
-+        return Object::GetMarker(name, x, y, z);
-+    }
-     explicit GlbMesh(const std::string& path) {
-         Load(path);
+     explicit KeyboardController(GLFWwindow* win) : window(win) {
+         // default mapping (change to taste)
+-        mapAxis(Axis::LeftX,  GLFW_KEY_A);          // negative
+-        mapAxis(Axis::LeftX,  GLFW_KEY_D, true);    // positive
+-        mapAxis(Axis::LeftY,  GLFW_KEY_W);
+-        mapAxis(Axis::LeftY,  GLFW_KEY_S, true);
+-        mapAxis(Axis::RightX, GLFW_KEY_LEFT);
+-        mapAxis(Axis::RightX, GLFW_KEY_RIGHT, true);
+-        mapAxis(Axis::RightY, GLFW_KEY_UP);
+-        mapAxis(Axis::RightY, GLFW_KEY_DOWN, true);
++        mapAxisKey(Axis::LeftX,  GLFW_KEY_A);          // negative
++        mapAxisKey(Axis::LeftX,  GLFW_KEY_D, true);    // positive
++        mapAxisKey(Axis::LeftY,  GLFW_KEY_W);
++        mapAxisKey(Axis::LeftY,  GLFW_KEY_S, true);
++        mapAxisKey(Axis::RightX, GLFW_KEY_LEFT);
++        mapAxisKey(Axis::RightX, GLFW_KEY_RIGHT, true);
++        mapAxisKey(Axis::RightY, GLFW_KEY_UP);
++        mapAxisKey(Axis::RightY, GLFW_KEY_DOWN, true);
      }
-diff --git a/World.h b/World.h
-index 8d30073..b1795f1 100644
---- a/World.h
-+++ b/World.h
-@@ -42,8 +42,12 @@ public:
  
- // in Object
- virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
--    return false;   // default: no markers
--}
-+        for (auto& child : children) {
-+            if (child->GetMarker(name, x, y, z))
-+                return true;
-+        }
-+        return false;
-+    }
+     bool IsPressed(Button b) const override {
+@@ -56,7 +56,7 @@ private:
+     std::unordered_map<Axis, int> axisNeg;
+     std::unordered_map<Axis, int> axisPos;
  
- 
-     void SetModelAxis(float yawDeg, float pitchDeg, float rollDeg) {
+-    void mapAxis(Axis a, int key, bool positive = false) {
++    void mapAxisKey(Axis a, int key, bool positive = false) {
+         if (positive) axisPos[a] = key;
+         else          axisNeg[a] = key;
+     }
