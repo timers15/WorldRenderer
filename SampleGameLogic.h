@@ -12,6 +12,7 @@ public:
         if (!mesh) return;
         controller.Update();
 
+	/*
         const float moveSpeed = 2.0f;
         const float rotSpeed  = 10.0f;
 
@@ -26,6 +27,9 @@ public:
             mesh->rot = yaw * mesh->rot * pitch;
             mesh->rot.Normalize();
         }
+	*/
+	float rx=controller.GetAxis(IGameController::Axis::RightX);
+	mesh->Yaw(rx*dt*10.0);
         SetupCamera();
     }
 

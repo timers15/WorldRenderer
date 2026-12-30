@@ -1,34 +1,21 @@
-diff --git a/SampleGameLogic.h b/SampleGameLogic.h
-index 21a5dc5..9e65658 100644
---- a/SampleGameLogic.h
-+++ b/SampleGameLogic.h
-@@ -26,8 +26,29 @@ public:
-             mesh->rot = yaw * mesh->rot * pitch;
-             mesh->rot.Normalize();
-         }
-+        SetupCamera();
-     }
+diff --git a/Starfield.h b/Starfield.h
+index d437f39..512767c 100644
+--- a/Starfield.h
++++ b/Starfield.h
+@@ -23,11 +23,12 @@ public:
+         glColor3f(1, 1, 1);
  
- private:
-     Object* mesh;
-+
-+    void SetupCamera() {
-+        if (!mesh) return;
-+        glMatrixMode(GL_MODELVIEW);
-+        glLoadIdentity();
-+        glTranslatef(0, 0, -20.0f);
-+        glRotatef(30, 1, 0, 0);
-+
-+        Quat inv = mesh->rot;
-+        inv.x = -inv.x; inv.y = -inv.y; inv.z = -inv.z;
-+        float w = inv.w, x = inv.x, y = inv.y, z = inv.z;
-+        float m[16] = {
-+            1 - 2*(y*y + z*z),  2*(x*y - w*z),      2*(x*z + w*y),      0,
-+            2*(x*y + w*z),      1 - 2*(x*x + z*z),  2*(y*z - w*x),      0,
-+            2*(x*z - w*y),      2*(y*z + w*x),      1 - 2*(x*x + y*y),  0,
-+            0,                  0,                  0,                  1
-+        };
-+        glMultMatrixf(m);
-+        glTranslatef(-mesh->x, -mesh->y, -mesh->z);
-+    }
- };
+         float s = size * 0.5f;
++        float zz = -10.0f;   // below the ship (Z is up)
+         glBegin(GL_QUADS);
+-        glTexCoord2f(0,    0);    glVertex3f(-s, -s, z);
+-        glTexCoord2f(tile, 0);    glVertex3f( s, -s, z);
+-        glTexCoord2f(tile, tile); glVertex3f( s,  s, z);
+-        glTexCoord2f(0,    tile); glVertex3f(-s,  s, z);
++        glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
++        glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
++        glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
++        glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
+         glEnd();
+ 
+         glBindTexture(GL_TEXTURE_2D, 0);

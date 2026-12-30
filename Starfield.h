@@ -23,11 +23,12 @@ public:
         glColor3f(1, 1, 1);
 
         float s = size * 0.5f;
+        float zz = (z == 0.0f) ? -10.0f : z;   // default behind camera
         glBegin(GL_QUADS);
-        glTexCoord2f(0,    0);    glVertex3f(-s, -s, z);
-        glTexCoord2f(tile, 0);    glVertex3f( s, -s, z);
-        glTexCoord2f(tile, tile); glVertex3f( s,  s, z);
-        glTexCoord2f(0,    tile); glVertex3f(-s,  s, z);
+        glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
+        glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
+        glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
+        glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
         glEnd();
 
         glBindTexture(GL_TEXTURE_2D, 0);
