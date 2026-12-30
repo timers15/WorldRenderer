@@ -13,7 +13,7 @@ public:
         controller.Update();
 
         const float moveSpeed = 2.0f;
-        const float rotSpeed  = 120.0f;
+        const float rotSpeed  = 10.0f;
 
         mesh->x += controller.GetAxis(IGameController::Axis::LeftX) * moveSpeed * dt;
         mesh->y -= controller.GetAxis(IGameController::Axis::LeftY) * moveSpeed * dt;
@@ -26,8 +26,29 @@ public:
             mesh->rot = yaw * mesh->rot * pitch;
             mesh->rot.Normalize();
         }
+        SetupCamera();
     }
 
 private:
     Object* mesh;
+
+    void SetupCamera() {
+        if (!mesh) return;
+        glMatrixMode(GL_MODELVIEW);
+        glLoadIdentity();
+        glTranslatef(mesh->x, mesh->y, -20.0f);
+        glRotatef(90, 1, 0, 0);
+
+        Quat inv = mesh->rot;
+        inv.x = -inv.x; inv.y = -inv.y; inv.z = -inv.z;
+        float w = inv.w, x = inv.x, y = inv.y, z = inv.z;
+        float m[16] = {
+            1 - 2*(y*y + z*z),  2*(x*y - w*z),      2*(x*z + w*y),      0,
+            2*(x*y + w*z),      1 - 2*(x*x + z*z),  2*(y*z - w*x),      0,
+            2*(x*z - w*y),      2*(y*z + w*x),      1 - 2*(x*x + y*y),  0,
+            0,                  0,                  0,                  1
+        };
+        glMultMatrixf(m);
+        glTranslatef(-mesh->x, -mesh->y, -mesh->z);
+    }
 };
