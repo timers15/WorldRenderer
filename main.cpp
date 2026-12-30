@@ -19,6 +19,9 @@ void Setup3D() {
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
     glTranslatef(0.0f, 0.0f, -20.0f);
+//glLoadIdentity();
+//glRotatef(-90, 1, 0, 0);   // look down
+//glTranslatef(0, 0, -20);   // pull back (up)
 }
 
 int main() {
