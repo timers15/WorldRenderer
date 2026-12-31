@@ -26,6 +26,8 @@ void Setup3D() {
 }
 
 int main() {
+
+
     if (!glfwInit()) {
         std::cerr << "Failed to initialize GLFW\n";
         return 1;

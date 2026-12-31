@@ -12,6 +12,7 @@ public:
 		auto stars = std::make_unique<Starfield>("assets/stars.jpg", 200.0f, 8.0f);
 		stars->z = -20.0f;   // behind the action
 		
+		starfield=stars.get();
 		world.Add(std::move(stars));
 
         //world.Add(std::make_unique<CornflowerClear>());
@@ -33,7 +34,9 @@ public:
     }
 
     Object* GetPlayerShip() const { return playerShip; }
+	Object *GetStarField() const { return starfield; }
 
 private:
     Object* playerShip = nullptr;
+	Object* starfield=nullptr;
 };

@@ -28,6 +28,7 @@ struct Quat {
         float len = std::sqrt(w*w + x*x + y*y + z*z);
         if (len > 0.0001f) { w /= len; x /= len; y /= len; z /= len; }
     }
+
 };
 
 class Object {
@@ -41,18 +42,23 @@ public:
     float scale = 1.0f;
     Quat modelAxis;
 
-void GetForward(float& fx, float& fy, float& fz) const {
-    Quat q = rot * modelAxis;
-    float w = q.w, x = q.x, y = q.y, z = q.z;
-    // third column of the rotation matrix = local +Z in world
-    fx =  2*(x*z + w*y);
-    fy =  2*(y*z - w*x);
-    fz =  1 - 2*(x*x + y*y);
-    // we want local -Z
-    fx = -fx;
-    fy = -fy;
-    fz = -fz;
+
+void RotateVector(const Quat& q, float& x, float& y, float& z) const {
+// q⁻¹ * v * q   (instead of q * v * q⁻¹)
+    float iw =  q.x*x + q.y*y + q.z*z;
+    float ix =  q.w*x - q.y*z + q.z*y;
+    float iy =  q.w*y - q.z*x + q.x*z;
+    float iz =  q.w*z - q.x*y + q.y*x;
+    x = ix*q.w + iw*q.x + iy*q.z - iz*q.y;
+    y = iy*q.w + iw*q.y + iz*q.x - ix*q.z;
+    z = iz*q.w + iw*q.z + ix*q.y - iy*q.x;
 }
+void GetForward(float& fx, float& fy, float& fz) const {
+    fx = 0; fy = 0; fz = -1;          // local forward
+    Quat q = rot * modelAxis;
+    RotateVector(q, fx, fy, fz);      // world space
+}
+
 // in Object
 virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
         for (auto& child : children) {
@@ -148,6 +154,14 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
         glPopMatrix();
     }
 
+void test() {
+	float x,y,z;
+	x=0; y=0; z=-1;
+	Pitch(-90);
+	Yaw(45);
+	RotateVector(rot,x,y,z);
+	printf("%.2f,%.2f,%.2f\n",x,y,z);
+}
 protected:
     void ApplyLocalTransform() {
         glTranslatef(x, y, z);
