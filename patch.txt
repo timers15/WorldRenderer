@@ -1,5 +1,5 @@
 diff --git a/GlbMesh.h b/GlbMesh.h
-index 857aeb0..437153b 100644
+index 92b2b0b..1661953 100644
 --- a/GlbMesh.h
 +++ b/GlbMesh.h
 @@ -58,8 +58,8 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
@@ -8,11 +8,11 @@ index 857aeb0..437153b 100644
          loaded = true;
 +        ConvertBlenderToOpenGL();
          LoadTextures();
--        SetModelAxis(-90.0f, 0.0f, 0.0f);   // Blender Z-up -> OpenGL Y-up
+-        SetModelAxis(0.0f, 0.0f, 00.0f);   // Blender Z-up -> OpenGL Y-up
          std::cout << "Loaded GLB: " << path
                    << " (" << model.meshes.size() << " meshes, "
                    << textures.size() << " textures)\n";
-@@ -157,6 +157,43 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
+@@ -157,6 +157,42 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
      bool Loaded() const { return loaded; }
  
  private:
@@ -40,7 +40,6 @@ index 857aeb0..437153b 100644
 +                }
 +            }
 +        }
-+        // also convert node translations (empties / markers)
 +        for (auto& node : model.nodes) {
 +            if (node.translation.size() >= 3) {
 +                float x = node.translation[0];

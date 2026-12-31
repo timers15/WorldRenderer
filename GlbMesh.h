@@ -58,8 +58,8 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
             return false;
         }
         loaded = true;
+        //ConvertBlenderToOpenGL();
         LoadTextures();
-        SetModelAxis(0.0f, 0.0f, 00.0f);   // Blender Z-up -> OpenGL Y-up
         std::cout << "Loaded GLB: " << path
                   << " (" << model.meshes.size() << " meshes, "
                   << textures.size() << " textures)\n";
@@ -157,6 +157,42 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
     bool Loaded() const { return loaded; }
 
 private:
+    void ConvertBlenderToOpenGL() {
+        // (x, y, z) Blender Z-up -> (x, z, -y) OpenGL Y-up
+        for (auto& mesh : model.meshes) {
+            for (auto& prim : mesh.primitives) {
+                for (const char* attr : {"POSITION", "NORMAL"}) {
+                    auto it = prim.attributes.find(attr);
+                    if (it == prim.attributes.end()) continue;
+                    auto& acc = model.accessors[it->second];
+                    if (acc.bufferView < 0) continue;
+                    auto& view = model.bufferViews[acc.bufferView];
+                    auto& buf  = model.buffers[view.buffer];
+                    float* data = reinterpret_cast<float*>(
+                        &buf.data[view.byteOffset + acc.byteOffset]);
+                    for (size_t i = 0; i < acc.count; ++i) {
+                        float x = data[i*3+0];
+                        float y = data[i*3+1];
+                        float z = data[i*3+2];
+                        data[i*3+0] = x;
+                        data[i*3+1] = y;
+                        data[i*3+2] = z;
+                    }
+                }
+            }
+        }
+        for (auto& node : model.nodes) {
+            if (node.translation.size() >= 3) {
+                float x = node.translation[0];
+                float y = node.translation[1];
+                float z = node.translation[2];
+                node.translation[0] = x;
+                node.translation[1] = y;
+                node.translation[2] = z;
+            }
+        }
+    }
+
     void LoadTextures() {
         for (size_t i = 0; i < model.textures.size(); ++i) {
             const auto& tex = model.textures[i];

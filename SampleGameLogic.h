@@ -53,25 +53,8 @@ void SetupCamera() {
     if (!ship) return;
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-
-    // offset relative to ship (behind / above)
-    glTranslatef(0.0f, -0.0f, -15.0f);
-    glRotatef(89.9, 1, 0, 0);          // look down a bit
-
-    // inverse rotation
-    Quat inv = ship->rot;
-    inv.x = -inv.x; inv.y = -inv.y; inv.z = -inv.z;
-    float w = inv.w, x = inv.x, y = inv.y, z = inv.z;
-    float m[16] = {
-        1 - 2*(y*y + z*z),  2*(x*y - w*z),      2*(x*z + w*y),      0,
-        2*(x*y + w*z),      1 - 2*(x*x + z*z),  2*(y*z - w*x),      0,
-        2*(x*z - w*y),      2*(y*z + w*x),      1 - 2*(x*x + y*y),  0,
-        0,                  0,                  0,                  1
-    };
-    glMultMatrixf(m);
-
-    // inverse position last
-    glTranslatef(-ship->x, -ship->y, -ship->z);
+    glTranslatef(0, 0, -20);               // up a bit, back
+    //glTranslatef(-ship->x, -ship->y, -ship->z);
 }
 
 };
