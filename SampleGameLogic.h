@@ -37,7 +37,6 @@ public:
 		float fx, fy, fz;
 		float speed=1;
 		ship->GetForward(fx, fy, fz);
-		//fx=1.0; fz=0; fy=0;
 		printf("-> %.1f,%.1f,%.1f\n",fx,fy,fz);
 		ship->x += fx * speed * dt;
 		ship->y += fy * speed * dt;
