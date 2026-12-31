@@ -34,23 +34,14 @@ public:
 	float ry=controller.GetAxis(IGameController::Axis::RightY);
 	printf("%f,%f,%f %.1f\n",ship->x,ship->y,ship->z,ship->GetYaw());
 	if (ry<0) {
-	/*
 		float fx, fy, fz;
 		float speed=1;
 		ship->GetForward(fx, fy, fz);
-		fx=1.0; fz=0; fy=0;
+		//fx=1.0; fz=0; fy=0;
 		printf("-> %.1f,%.1f,%.1f\n",fx,fy,fz);
 		ship->x += fx * speed * dt;
 		ship->y += fy * speed * dt;
 		ship->z += fz * speed * dt;
-	*/
-float speed=1;
-float yawRad = ship->GetYaw() * 0.0174533f;
-float fx = std::sin(yawRad);
-float fy = std::cos(yawRad);
-
-ship->x += fx * speed * dt;
-ship->z += -fy * speed * dt;
 	}
         SetupCamera();
     }

@@ -40,11 +40,11 @@ public:
     Quat rot;
     float scale = 1.0f;
     Quat modelAxis;
-
 void GetForward(float& fx, float& fy, float& fz) const {
-    fx = 2*(rot.x*rot.y + rot.w*rot.z);
-    fy = 1 - 2*(rot.x*rot.x + rot.z*rot.z);
-    fz = 2*(rot.y*rot.z - rot.w*rot.x);
+    Quat q = rot * modelAxis;
+    fx = 2*(q.x*q.y + q.w*q.z);
+    fy = 1 - 2*(q.x*q.x + q.z*q.z);
+    fz = 2*(q.y*q.z - q.w*q.x);
 }
 // in Object
 virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
