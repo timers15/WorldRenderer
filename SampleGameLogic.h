@@ -5,11 +5,11 @@
 class SampleGameLogic : public GameLogic {
 public:
     SampleGameLogic(World& world, IGameController& controller, Object* mesh)
-        : GameLogic(world, controller), mesh(mesh) {
+        : GameLogic(world, controller), ship(mesh) {
 	}
 
     void Update(float dt) override {
-        if (!mesh) return;
+        if (!ship) return;
         controller.Update();
 
 	/*
@@ -29,21 +29,31 @@ public:
         }
 	*/
 	float rx=controller.GetAxis(IGameController::Axis::RightX);
-	mesh->Yaw(rx*dt*10.0);
+	ship->Yaw(rx*dt*30.0);
+
+	float ry=controller.GetAxis(IGameController::Axis::RightY);
+	if (ry<0) {
+		float fx, fy, fz;
+		float speed=1;
+		ship->GetForward(fx, fy, fz);
+		ship->x += fx * speed * dt;
+		ship->y += fy * speed * dt;
+		ship->z += fz * speed * dt;
+	}
         SetupCamera();
     }
 
 private:
-    Object* mesh;
+    Object* ship;
 
     void SetupCamera() {
-        if (!mesh) return;
+        if (!ship) return;
         glMatrixMode(GL_MODELVIEW);
         glLoadIdentity();
-        glTranslatef(mesh->x, mesh->y, -20.0f);
+        glTranslatef(ship->x,ship->y, -20.0f);
         glRotatef(90, 1, 0, 0);
 
-        Quat inv = mesh->rot;
+        Quat inv = ship->rot;
         inv.x = -inv.x; inv.y = -inv.y; inv.z = -inv.z;
         float w = inv.w, x = inv.x, y = inv.y, z = inv.z;
         float m[16] = {
@@ -53,6 +63,6 @@ private:
             0,                  0,                  0,                  1
         };
         glMultMatrixf(m);
-        glTranslatef(-mesh->x, -mesh->y, -mesh->z);
+        glTranslatef(-ship->x, -ship->y, -ship->z);
     }
 };

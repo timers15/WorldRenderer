@@ -23,6 +23,7 @@ struct Quat {
         };
     }
 
+
     void Normalize() {
         float len = std::sqrt(w*w + x*x + y*y + z*z);
         if (len > 0.0001f) { w /= len; x /= len; y /= len; z /= len; }
@@ -40,6 +41,12 @@ public:
     float scale = 1.0f;
     Quat modelAxis;
 
+void GetForward(float& fx, float& fy, float& fz) const {
+    // local +Y is forward (matches your ship)
+    fx = 2*(rot.x*rot.y + rot.w*rot.z);
+    fy = 1 - 2*(rot.x*rot.x + rot.z*rot.z);
+    fz = 2*(rot.y*rot.z - rot.w*rot.x);
+}
 // in Object
 virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
         for (auto& child : children) {

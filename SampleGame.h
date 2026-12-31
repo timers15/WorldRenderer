@@ -9,7 +9,7 @@
 class SampleGame : public WorldLoader {
 public:
     void Load(World& world) override {
-		auto stars = std::make_unique<Starfield>("assets/stars.png", 200.0f, 8.0f);
+		auto stars = std::make_unique<Starfield>("assets/stars.jpg", 200.0f, 8.0f);
 		stars->z = -20.0f;   // behind the action
 		
 		world.Add(std::move(stars));
@@ -18,7 +18,7 @@ public:
 
         auto mesh = std::make_unique<Ship>();
         playerShip = mesh.get();
-	playerShip->scale=0.3f;
+	playerShip->scale=0.2f;
 	//playerShip->y=-10;
 	//playerShip->SetPitch(-89);
         world.Add(std::move(mesh));
