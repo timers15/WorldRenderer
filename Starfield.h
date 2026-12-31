@@ -27,12 +27,12 @@ public:
 
 
 float s = size * 0.5f;
-float yy = -30.0f;   // behind the ship (Y is forward)
+float zz = -30.0f;   // behind the ship
 glBegin(GL_QUADS);
-glTexCoord2f(0,    0);    glVertex3f(-s, yy, -s);
-glTexCoord2f(tile, 0);    glVertex3f( s, yy, -s);
-glTexCoord2f(tile, tile); glVertex3f( s, yy,  s);
-glTexCoord2f(0,    tile); glVertex3f(-s, yy,  s);
+glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
+glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
+glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
+glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
 glEnd();
         glBindTexture(GL_TEXTURE_2D, 0);
         glDepthMask(GL_TRUE);

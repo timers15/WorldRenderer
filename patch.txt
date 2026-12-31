@@ -1,57 +1,22 @@
-diff --git a/GlbMesh.h b/GlbMesh.h
-index 92b2b0b..1661953 100644
---- a/GlbMesh.h
-+++ b/GlbMesh.h
-@@ -58,8 +58,8 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
-             return false;
-         }
-         loaded = true;
-+        ConvertBlenderToOpenGL();
-         LoadTextures();
--        SetModelAxis(0.0f, 0.0f, 00.0f);   // Blender Z-up -> OpenGL Y-up
-         std::cout << "Loaded GLB: " << path
-                   << " (" << model.meshes.size() << " meshes, "
-                   << textures.size() << " textures)\n";
-@@ -157,6 +157,42 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
-     bool Loaded() const { return loaded; }
+diff --git a/Starfield.h b/Starfield.h
+index ea0799b..ecb16e3 100644
+--- a/Starfield.h
++++ b/Starfield.h
+@@ -27,12 +27,12 @@ public:
  
- private:
-+    void ConvertBlenderToOpenGL() {
-+        // (x, y, z) Blender Z-up -> (x, z, -y) OpenGL Y-up
-+        for (auto& mesh : model.meshes) {
-+            for (auto& prim : mesh.primitives) {
-+                for (const char* attr : {"POSITION", "NORMAL"}) {
-+                    auto it = prim.attributes.find(attr);
-+                    if (it == prim.attributes.end()) continue;
-+                    auto& acc = model.accessors[it->second];
-+                    if (acc.bufferView < 0) continue;
-+                    auto& view = model.bufferViews[acc.bufferView];
-+                    auto& buf  = model.buffers[view.buffer];
-+                    float* data = reinterpret_cast<float*>(
-+                        &buf.data[view.byteOffset + acc.byteOffset]);
-+                    for (size_t i = 0; i < acc.count; ++i) {
-+                        float x = data[i*3+0];
-+                        float y = data[i*3+1];
-+                        float z = data[i*3+2];
-+                        data[i*3+0] = x;
-+                        data[i*3+1] = z;
-+                        data[i*3+2] = -y;
-+                    }
-+                }
-+            }
-+        }
-+        for (auto& node : model.nodes) {
-+            if (node.translation.size() >= 3) {
-+                float x = node.translation[0];
-+                float y = node.translation[1];
-+                float z = node.translation[2];
-+                node.translation[0] = x;
-+                node.translation[1] = z;
-+                node.translation[2] = -y;
-+            }
-+        }
-+    }
-+
-     void LoadTextures() {
-         for (size_t i = 0; i < model.textures.size(); ++i) {
-             const auto& tex = model.textures[i];
+ 
+ float s = size * 0.5f;
+-float yy = -30.0f;   // behind the ship (Y is forward)
++float zz = -30.0f;   // behind the ship
+ glBegin(GL_QUADS);
+-glTexCoord2f(0,    0);    glVertex3f(-s, yy, -s);
+-glTexCoord2f(tile, 0);    glVertex3f( s, yy, -s);
+-glTexCoord2f(tile, tile); glVertex3f( s, yy,  s);
+-glTexCoord2f(0,    tile); glVertex3f(-s, yy,  s);
++glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
++glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
++glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
++glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
+ glEnd();
+         glBindTexture(GL_TEXTURE_2D, 0);
+         glDepthMask(GL_TRUE);
