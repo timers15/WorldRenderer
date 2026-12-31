@@ -87,9 +87,19 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
     void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
     void Roll(float deg)  { RotateLocal(0, 0, 1, deg * 0.0174533f); }
 
+    void YawWorld(float deg)   { RotateWorld(0, 1, 0, deg * 0.0174533f); }
+    void PitchWorld(float deg) { RotateWorld(1, 0, 0, deg * 0.0174533f); }
+    void RollWorld(float deg)  { RotateWorld(0, 0, 1, deg * 0.0174533f); }
+
     void RotateLocal(float ax, float ay, float az, float rad) {
         Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
         rot = rot * q;
+        rot.Normalize();
+    }
+
+    void RotateWorld(float ax, float ay, float az, float rad) {
+        Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
+        rot = q * rot;
         rot.Normalize();
     }
 

@@ -1,22 +1,27 @@
-diff --git a/Starfield.h b/Starfield.h
-index ea0799b..ecb16e3 100644
---- a/Starfield.h
-+++ b/Starfield.h
-@@ -27,12 +27,12 @@ public:
+diff --git a/World.h b/World.h
+index 7b6b815..87be952 100644
+--- a/World.h
++++ b/World.h
+@@ -87,12 +87,22 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+     void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
+     void Roll(float deg)  { RotateLocal(0, 0, 1, deg * 0.0174533f); }
  
++    void YawWorld(float deg)   { RotateWorld(0, 1, 0, deg * 0.0174533f); }
++    void PitchWorld(float deg) { RotateWorld(1, 0, 0, deg * 0.0174533f); }
++    void RollWorld(float deg)  { RotateWorld(0, 0, 1, deg * 0.0174533f); }
++
+     void RotateLocal(float ax, float ay, float az, float rad) {
+         Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
+         rot = rot * q;
+         rot.Normalize();
+     }
  
- float s = size * 0.5f;
--float yy = -30.0f;   // behind the ship (Y is forward)
-+float zz = -30.0f;   // behind the ship
- glBegin(GL_QUADS);
--glTexCoord2f(0,    0);    glVertex3f(-s, yy, -s);
--glTexCoord2f(tile, 0);    glVertex3f( s, yy, -s);
--glTexCoord2f(tile, tile); glVertex3f( s, yy,  s);
--glTexCoord2f(0,    tile); glVertex3f(-s, yy,  s);
-+glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
-+glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
-+glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
-+glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
- glEnd();
-         glBindTexture(GL_TEXTURE_2D, 0);
-         glDepthMask(GL_TRUE);
++    void RotateWorld(float ax, float ay, float az, float rad) {
++        Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
++        rot = q * rot;
++        rot.Normalize();
++    }
++
+     // Getters (degrees)
+     float GetYaw() const {
+         return std::atan2(2*(rot.w*rot.y + rot.x*rot.z),
