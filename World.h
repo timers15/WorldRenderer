@@ -42,7 +42,6 @@ public:
     Quat modelAxis;
 
 void GetForward(float& fx, float& fy, float& fz) const {
-    // local +Y is forward (matches your ship)
     fx = 2*(rot.x*rot.y + rot.w*rot.z);
     fy = 1 - 2*(rot.x*rot.x + rot.z*rot.z);
     fz = 2*(rot.y*rot.z - rot.w*rot.x);
