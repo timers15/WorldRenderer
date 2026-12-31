@@ -32,15 +32,17 @@ public:
 	ship->Yaw(rx*dt*30.0);
 
 	float ry=controller.GetAxis(IGameController::Axis::RightY);
-	printf("%f,%f,%f %.1f\n",ship->x,ship->y,ship->z,ship->GetYaw());
+	//printf("%f,%f,%f %.1f\n",ship->x,ship->y,ship->z,ship->GetYaw());
 	if (ry<0) {
 		float fx, fy, fz;
-		float speed=1;
+		float speed=10;
 		ship->GetForward(fx, fy, fz);
 		printf("-> %.1f,%.1f,%.1f\n",fx,fy,fz);
 		ship->x += fx * speed * dt;
 		ship->y += fy * speed * dt;
 		ship->z += fz * speed * dt;
+printf("rot w=%.2f x=%.2f y=%.2f z=%.2f  yaw=%.1f\n",
+       ship->rot.w, ship->rot.x, ship->rot.y, ship->rot.z, ship->GetYaw());
 	}
         SetupCamera();
     }
@@ -50,10 +52,26 @@ private:
 
 void SetupCamera() {
     if (!ship) return;
+if (!ship) return;
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glTranslatef(0, 0, -20);               // up a bit, back
-    //glTranslatef(-ship->x, -ship->y, -ship->z);
+
+    glTranslatef(0, 0, -20);          // back
+    glRotatef(89.9f, 1, 0, 0);        // look down
+
+    // inverse of ship yaw (world Y)
+    Quat inv = ship->rot;
+    inv.x = -inv.x; inv.y = -inv.y; inv.z = -inv.z;
+    float w = inv.w, x = inv.x, y = inv.y, z = inv.z;
+    float m[16] = {
+        1 - 2*(y*y + z*z),  2*(x*y - w*z),      2*(x*z + w*y),      0,
+        2*(x*y + w*z),      1 - 2*(x*x + z*z),  2*(y*z - w*x),      0,
+        2*(x*z - w*y),      2*(y*z + w*x),      1 - 2*(x*x + y*y),  0,
+        0,                  0,                  0,                  1
+    };
+    glMultMatrixf(m);
+
+    glTranslatef(-ship->x, -ship->y,-ship->z);
 }
 
 };

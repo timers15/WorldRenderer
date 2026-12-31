@@ -42,9 +42,11 @@ public:
     Quat modelAxis;
 void GetForward(float& fx, float& fy, float& fz) const {
     Quat q = rot * modelAxis;
-    fx = 2*(q.x*q.y + q.w*q.z);
-    fy = 1 - 2*(q.x*q.x + q.z*q.z);
-    fz = 2*(q.y*q.z - q.w*q.x);
+    fx = 2*(q.x*q.z + q.w*q.y);
+    fy = 2*(q.y*q.z - q.w*q.x);
+    fz = 1 - 2*(q.x*q.x + q.y*q.y);
+    // flip all three if it points backward
+    fx = -fx; fy = -fy; fz = -fz;
 }
 // in Object
 virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
