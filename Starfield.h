@@ -8,10 +8,19 @@
 // Simple top-down starfield quad that tiles a texture
 class Starfield : public Object {
 public:
+    Object* target = nullptr;
+    float wrapSize = 200.0f;
+
     explicit Starfield(const std::string& texturePath, float size = 100.0f, float tile = 4.0f)
         : size(size), tile(tile)
     {
         LoadTexture(texturePath);
+    }
+
+    void Think(float dt) override {
+        if (!target) return;
+        x = std::fmod(target->x, wrapSize);
+        y = std::fmod(target->y, wrapSize);
     }
 
     void Render() override {

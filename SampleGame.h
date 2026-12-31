@@ -10,17 +10,17 @@ class SampleGame : public WorldLoader {
 public:
     void Load(World& world) override {
 		auto stars = std::make_unique<Starfield>("assets/stars.jpg", 200.0f, 8.0f);
-		stars->z = -20.0f;   // behind the action
-		
-		starfield=stars.get();
+		stars->z = -20.0f;
+		stars->name = "stars";
+		Starfield* starPtr = stars.get();
 		world.Add(std::move(stars));
 
-        //world.Add(std::make_unique<CornflowerClear>());
-
         auto mesh = std::make_unique<Ship>();
-        playerShip = mesh.get();
-	playerShip->scale=0.2f;
-	playerShip->Pitch(-89);
+        mesh->name = "player";
+        mesh->scale = 0.2f;
+        mesh->Pitch(-89);
+        player = mesh.get();
+        starPtr->target = player;
         world.Add(std::move(mesh));
 
 /*
@@ -33,10 +33,8 @@ public:
 */
     }
 
-    Object* GetPlayerShip() const { return playerShip; }
-	Object *GetStarField() const { return starfield; }
+    Object* GetPlayer() const { return player; }
 
 private:
-    Object* playerShip = nullptr;
-	Object* starfield=nullptr;
+    Object* player = nullptr;
 };

@@ -41,6 +41,7 @@ public:
     Quat rot;
     float scale = 1.0f;
     Quat modelAxis;
+    std::string name;
 
 
 void RotateVector(const Quat& q, float& x, float& y, float& z) const {
@@ -195,6 +196,14 @@ public:
 
     void Clear() { roots.clear(); }
     size_t Count() const { return roots.size(); }
+
+    Object* Find(const std::string& n) {
+        for (auto& r : roots) {
+            if (r->name == n) return r.get();
+            // could recurse children later
+        }
+        return nullptr;
+    }
 
 private:
     std::vector<std::unique_ptr<Object>> roots;

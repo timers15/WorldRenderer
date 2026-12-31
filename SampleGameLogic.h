@@ -6,8 +6,7 @@
 class SampleGameLogic : public GameLogic {
 public:
     SampleGameLogic(World& world, IGameController& controller, SampleGame& loader)
-        : GameLogic(world, controller), loader(loader)) {
-		ship=loader.GetPlayerShip();
+        : GameLogic(world, controller) {
 	}
 
     void Update(float dt) override {
@@ -46,16 +45,10 @@ public:
 printf("rot w=%.2f x=%.2f y=%.2f z=%.2f  yaw=%.1f\n",
        ship->rot.w, ship->rot.x, ship->rot.y, ship->rot.z, ship->GetYaw());
 	}
-// after moving the ship
-float tileSize = 200.0f;   // same as the starfield size
-auto stars=loader.GetStarField();
-stars->x = std::fmod(ship->x, tileSize);
-stars->y = std::fmod(ship->y, tileSize);
         SetupCamera();
     }
 
 private:
-    SampleGame& loader;
     Object* ship;
 
 void SetupCamera() {

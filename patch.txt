@@ -1,48 +1,62 @@
+diff --git a/GameLogic.h b/GameLogic.h
+index 0db703f..6c15741 100644
+--- a/GameLogic.h
++++ b/GameLogic.h
+@@ -2,11 +2,12 @@
+ #pragma once
+ #include "World.h"
+ #include "IGameController.h"
++#include "WorldLoader.h"
+ 
+ class GameLogic {
+ public:
+-    GameLogic(World& world, IGameController& controller)
+-        : world(world), controller(controller) {}
++    GameLogic(World& world, IGameController& controller, WorldLoader& loader)
++        : world(world), controller(controller), loader(loader) {}
+ 
+     virtual ~GameLogic() = default;
+ 
+@@ -15,4 +16,5 @@ public:
+ protected:
+     World& world;
+     IGameController& controller;
++    WorldLoader& loader;
+ };
 diff --git a/SampleGameLogic.h b/SampleGameLogic.h
-index fd4e76e..287d219 100644
+index 95ca2e1..bd1213d 100644
 --- a/SampleGameLogic.h
 +++ b/SampleGameLogic.h
-@@ -1,11 +1,12 @@
+@@ -1,13 +1,11 @@
  #pragma once
  #include "GameLogic.h"
  #include "World.h"
-+#include "SampleGame.h"
+-#include "SampleGame.h"
  
  class SampleGameLogic : public GameLogic {
  public:
--    SampleGameLogic(World& world, IGameController& controller, Object* mesh)
--        : GameLogic(world, controller), ship(mesh) {
-+    SampleGameLogic(World& world, IGameController& controller, SampleGame& loader)
-+        : GameLogic(world, controller), loader(loader), ship(loader.GetPlayerShip()) {
+-    SampleGameLogic(World& world, IGameController& controller, SampleGame& loader)
+-        : GameLogic(world, controller), loader(loader)) {
+-		ship=loader.GetPlayerShip();
++    SampleGameLogic(World& world, IGameController& controller, WorldLoader& loader)
++        : GameLogic(world, controller, loader), ship(world.Find("player")) {
  	}
  
      void Update(float dt) override {
-@@ -46,13 +47,14 @@ printf("rot w=%.2f x=%.2f y=%.2f z=%.2f  yaw=%.1f\n",
+@@ -46,16 +44,10 @@ public:
+ printf("rot w=%.2f x=%.2f y=%.2f z=%.2f  yaw=%.1f\n",
+        ship->rot.w, ship->rot.x, ship->rot.y, ship->rot.z, ship->GetYaw());
  	}
- // after moving the ship
- float tileSize = 200.0f;   // same as the starfield size
--auto stars=world.GetStarField();
-+auto stars=loader.GetStarField();
- stars->x = std::fmod(ship->x, tileSize);
- stars->y = std::fmod(ship->y, tileSize);
+-// after moving the ship
+-float tileSize = 200.0f;   // same as the starfield size
+-auto stars=loader.GetStarField();
+-stars->x = std::fmod(ship->x, tileSize);
+-stars->y = std::fmod(ship->y, tileSize);
          SetupCamera();
      }
  
  private:
-+    SampleGame& loader;
+-    SampleGame& loader;
      Object* ship;
  
  void SetupCamera() {
-diff --git a/main.cpp b/main.cpp
-index ba37119..fe5cfe8 100644
---- a/main.cpp
-+++ b/main.cpp
-@@ -53,7 +53,7 @@ int main() {
- loader.Load(world);
-     XboxController controller;
- 	KeyboardController keys(window);
--	SampleGameLogic logic(world,keys,loader.GetPlayerShip());
-+	SampleGameLogic logic(world,keys,loader);
- 	
- 
-     std::cout << "World has " << world.Count() << " objects.\n";
