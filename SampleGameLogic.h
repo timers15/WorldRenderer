@@ -16,46 +16,29 @@ public:
         if (!ship) return;
         controller.Update();
 
-	/*
-        const float moveSpeed = 2.0f;
-        const float rotSpeed  = 10.0f;
-
-        mesh->x += controller.GetAxis(IGameController::Axis::LeftX) * moveSpeed * dt;
-        mesh->y -= controller.GetAxis(IGameController::Axis::LeftY) * moveSpeed * dt;
-
-        float rx = controller.GetAxis(IGameController::Axis::RightX);
-        float ry = controller.GetAxis(IGameController::Axis::RightY);
-        if (rx != 0.0f || ry != 0.0f) {
-            Quat yaw   = Quat::FromAxisAngle(0, 1, 0, rx * rotSpeed * dt * 0.0174533f);
-            Quat pitch = Quat::FromAxisAngle(1, 0, 0, ry * rotSpeed * dt * 0.0174533f);
-            mesh->rot = yaw * mesh->rot * pitch;
-            mesh->rot.Normalize();
-        }
-	*/
 	float rx=controller.GetAxis(IGameController::Axis::RightX);
 	ship->Yaw(rx*dt*30.0);
 
 	float ry=controller.GetAxis(IGameController::Axis::RightY);
-	//printf("%f,%f,%f %.1f\n",ship->x,ship->y,ship->z,ship->GetYaw());
 	if (ry<0) {
 		float fx, fy, fz;
 		float speed=10;
 		ship->GetForward(fx, fy, fz);
-		printf("-> %.1f,%.1f,%.1f\n",fx,fy,fz);
 		ship->x += fx * speed * dt;
 		ship->y += fy * speed * dt;
 		ship->z += fz * speed * dt;
-// after moving the ship
-		Object *stars=loader.GetStarField();
-float tileSize = 200.0f;   // same as the starfield size
-stars->x = std::fmod(ship->x, tileSize);
-stars->y = std::fmod(ship->y, tileSize);
+		if (stars) {
+			float tileSize = 200.0f;
+			stars->x = std::fmod(ship->x, tileSize);
+			stars->y = std::fmod(ship->y, tileSize);
+		}
 	}
         SetupCamera();
     }
 
 private:
     Object* ship;
+    Object* stars;
 
 void SetupCamera() {
     if (!ship) return;

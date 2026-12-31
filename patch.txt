@@ -1,44 +1,56 @@
-diff --git a/GameLogic.h b/GameLogic.h
-index 0db703f..6c15741 100644
---- a/GameLogic.h
-+++ b/GameLogic.h
-@@ -2,11 +2,12 @@
- #pragma once
- #include "World.h"
- #include "IGameController.h"
-+#include "WorldLoader.h"
- 
- class GameLogic {
- public:
--    GameLogic(World& world, IGameController& controller)
--        : world(world), controller(controller) {}
-+    GameLogic(World& world, IGameController& controller, WorldLoader& loader)
-+        : world(world), controller(controller), loader(loader) {}
- 
-     virtual ~GameLogic() = default;
- 
-@@ -15,4 +16,5 @@ public:
- protected:
-     World& world;
-     IGameController& controller;
-+    WorldLoader& loader;
- };
 diff --git a/SampleGameLogic.h b/SampleGameLogic.h
-index b99598b..bd1213d 100644
+index eacf87c..d511ded 100644
 --- a/SampleGameLogic.h
 +++ b/SampleGameLogic.h
-@@ -1,12 +1,11 @@
- #pragma once
- #include "GameLogic.h"
- #include "World.h"
--#include "SampleGame.h"
- 
- class SampleGameLogic : public GameLogic {
- public:
--    SampleGameLogic(World& world, IGameController& controller, SampleGame& loader)
--        : GameLogic(world, controller) {
-+    SampleGameLogic(World& world, IGameController& controller, WorldLoader& loader)
-+        : GameLogic(world, controller, loader), ship(world.Find("player")) {
+@@ -45,11 +45,6 @@ public:
+ 		ship->x += fx * speed * dt;
+ 		ship->y += fy * speed * dt;
+ 		ship->z += fz * speed * dt;
+-// after moving the ship
+-		Object *stars=loader.GetStarField();
+-float tileSize = 200.0f;   // same as the starfield size
+-stars->x = std::fmod(ship->x, tileSize);
+-stars->y = std::fmod(ship->y, tileSize);
  	}
+         SetupCamera();
+     }
+diff --git a/Starfield.h b/Starfield.h
+index 6f3f4e5..6050676 100644
+--- a/Starfield.h
++++ b/Starfield.h
+@@ -9,7 +9,8 @@
+ class Starfield : public Object {
+ public:
+     Object* target = nullptr;
+-    float wrapSize = 200.0f;
++    float scrollX = 0, scrollY = 0;
++    float scrollScale = 0.01f;
  
-     void Update(float dt) override {
+     explicit Starfield(const std::string& texturePath, float size = 100.0f, float tile = 4.0f)
+         : size(size), tile(tile)
+@@ -19,8 +20,8 @@ public:
+ 
+     void Think(float dt) override {
+         if (!target) return;
+-        x = std::fmod(target->x, wrapSize);
+-        y = std::fmod(target->y, wrapSize);
++        scrollX = target->x * scrollScale;
++        scrollY = target->y * scrollScale;
+     }
+ 
+     void Render() override {
+@@ -38,10 +39,10 @@ public:
+ float s = size * 0.5f;
+ float zz = -30.0f;   // behind the ship
+ glBegin(GL_QUADS);
+-glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
+-glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
+-glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
+-glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
++glTexCoord2f(scrollX,        scrollY);        glVertex3f(-s, -s, zz);
++glTexCoord2f(scrollX + tile, scrollY);        glVertex3f( s, -s, zz);
++glTexCoord2f(scrollX + tile, scrollY + tile); glVertex3f( s,  s, zz);
++glTexCoord2f(scrollX,        scrollY + tile); glVertex3f(-s,  s, zz);
+ glEnd();
+         glBindTexture(GL_TEXTURE_2D, 0);
+         glDepthMask(GL_TRUE);
