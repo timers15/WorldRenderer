@@ -93,13 +93,13 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
 
     void RotateLocal(float ax, float ay, float az, float rad) {
         Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
-        rot = rot * q;
+        rot = q * rot;          // local (follows current orientation)
         rot.Normalize();
     }
 
     void RotateWorld(float ax, float ay, float az, float rad) {
         Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
-        rot = q * rot;
+        rot = rot * q;          // world (fixed axes)
         rot.Normalize();
     }
 

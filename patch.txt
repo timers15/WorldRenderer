@@ -1,27 +1,20 @@
 diff --git a/World.h b/World.h
-index 7b6b815..87be952 100644
+index 87be952..febc90b 100644
 --- a/World.h
 +++ b/World.h
-@@ -87,12 +87,22 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
-     void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
-     void Roll(float deg)  { RotateLocal(0, 0, 1, deg * 0.0174533f); }
+@@ -93,13 +93,13 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
  
-+    void YawWorld(float deg)   { RotateWorld(0, 1, 0, deg * 0.0174533f); }
-+    void PitchWorld(float deg) { RotateWorld(1, 0, 0, deg * 0.0174533f); }
-+    void RollWorld(float deg)  { RotateWorld(0, 0, 1, deg * 0.0174533f); }
-+
      void RotateLocal(float ax, float ay, float az, float rad) {
          Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
-         rot = rot * q;
+-        rot = rot * q;
++        rot = q * rot;          // local (follows current orientation)
          rot.Normalize();
      }
  
-+    void RotateWorld(float ax, float ay, float az, float rad) {
-+        Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
-+        rot = q * rot;
-+        rot.Normalize();
-+    }
-+
-     // Getters (degrees)
-     float GetYaw() const {
-         return std::atan2(2*(rot.w*rot.y + rot.x*rot.z),
+     void RotateWorld(float ax, float ay, float az, float rad) {
+         Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
+-        rot = q * rot;
++        rot = rot * q;          // world (fixed axes)
+         rot.Normalize();
+     }
+ 
