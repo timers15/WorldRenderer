@@ -29,8 +29,7 @@ public:
 		ship->z += fz * speed * dt;
 		if (stars) {
 			float tileSize = 200.0f;
-			stars->x = std::fmod(ship->x, tileSize);
-			stars->y = std::fmod(ship->y, tileSize);
+			// texture scroll handled by Starfield::Think
 		}
 	}
         SetupCamera();

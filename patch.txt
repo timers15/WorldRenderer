@@ -1,19 +1,17 @@
 diff --git a/SampleGameLogic.h b/SampleGameLogic.h
-index eacf87c..d511ded 100644
+index 1b3508c..39fd36f 100644
 --- a/SampleGameLogic.h
 +++ b/SampleGameLogic.h
-@@ -45,11 +45,6 @@ public:
- 		ship->x += fx * speed * dt;
- 		ship->y += fy * speed * dt;
+@@ -29,8 +29,7 @@ public:
  		ship->z += fz * speed * dt;
--// after moving the ship
--		Object *stars=loader.GetStarField();
--float tileSize = 200.0f;   // same as the starfield size
--stars->x = std::fmod(ship->x, tileSize);
--stars->y = std::fmod(ship->y, tileSize);
+ 		if (stars) {
+ 			float tileSize = 200.0f;
+-			stars->x = std::fmod(ship->x, tileSize);
+-			stars->y = std::fmod(ship->y, tileSize);
++			// texture scroll handled by Starfield::Think
+ 		}
  	}
          SetupCamera();
-     }
 diff --git a/Starfield.h b/Starfield.h
 index 6f3f4e5..6050676 100644
 --- a/Starfield.h

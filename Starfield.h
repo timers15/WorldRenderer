@@ -9,7 +9,8 @@
 class Starfield : public Object {
 public:
     Object* target = nullptr;
-    float wrapSize = 200.0f;
+    float scrollX = 0, scrollY = 0;
+    float scrollScale = 0.01f;
 
     explicit Starfield(const std::string& texturePath, float size = 100.0f, float tile = 4.0f)
         : size(size), tile(tile)
@@ -19,8 +20,10 @@ public:
 
     void Think(float dt) override {
         if (!target) return;
-        x = std::fmod(target->x, wrapSize);
-        y = std::fmod(target->y, wrapSize);
+        scrollX = target->x * scrollScale;
+        scrollY = target->y * scrollScale;
+	x=target->x;
+	y=target->y;
     }
 
     void Render() override {
@@ -38,10 +41,10 @@ public:
 float s = size * 0.5f;
 float zz = -30.0f;   // behind the ship
 glBegin(GL_QUADS);
-glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
-glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
-glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
-glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
+glTexCoord2f(scrollX,        scrollY);        glVertex3f(-s, -s, zz);
+glTexCoord2f(scrollX + tile, scrollY);        glVertex3f( s, -s, zz);
+glTexCoord2f(scrollX + tile, scrollY + tile); glVertex3f( s,  s, zz);
+glTexCoord2f(scrollX,        scrollY + tile); glVertex3f(-s,  s, zz);
 glEnd();
         glBindTexture(GL_TEXTURE_2D, 0);
         glDepthMask(GL_TRUE);

@@ -23,15 +23,8 @@ public:
         playerShip = mesh.get();
         Register("PlayShip", playerShip);
         world.Add(std::move(mesh));
+	starfield->target=playerShip;
 
-/*
-	auto child=std::make_unique<GlbMesh>("assets/model.glb");
-	child->x=1.1;
-	child->scale=0.3;
-	mesh->AddChild(std::move(child));
-        playerMesh = mesh.get();
-        world.Add(std::move(mesh));
-*/
     }
 
     Object* GetPlayerShip() const { return playerShip; }
@@ -39,5 +32,5 @@ public:
 
 private:
     Object* playerShip = nullptr;
-	Object* starfield=nullptr;
+	Starfield* starfield=nullptr;
 };
