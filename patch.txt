@@ -1,20 +1,48 @@
-diff --git a/World.h b/World.h
-index 87be952..febc90b 100644
---- a/World.h
-+++ b/World.h
-@@ -93,13 +93,13 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+diff --git a/SampleGameLogic.h b/SampleGameLogic.h
+index fd4e76e..287d219 100644
+--- a/SampleGameLogic.h
++++ b/SampleGameLogic.h
+@@ -1,11 +1,12 @@
+ #pragma once
+ #include "GameLogic.h"
+ #include "World.h"
++#include "SampleGame.h"
  
-     void RotateLocal(float ax, float ay, float az, float rad) {
-         Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
--        rot = rot * q;
-+        rot = q * rot;          // local (follows current orientation)
-         rot.Normalize();
+ class SampleGameLogic : public GameLogic {
+ public:
+-    SampleGameLogic(World& world, IGameController& controller, Object* mesh)
+-        : GameLogic(world, controller), ship(mesh) {
++    SampleGameLogic(World& world, IGameController& controller, SampleGame& loader)
++        : GameLogic(world, controller), loader(loader), ship(loader.GetPlayerShip()) {
+ 	}
+ 
+     void Update(float dt) override {
+@@ -46,13 +47,14 @@ printf("rot w=%.2f x=%.2f y=%.2f z=%.2f  yaw=%.1f\n",
+ 	}
+ // after moving the ship
+ float tileSize = 200.0f;   // same as the starfield size
+-auto stars=world.GetStarField();
++auto stars=loader.GetStarField();
+ stars->x = std::fmod(ship->x, tileSize);
+ stars->y = std::fmod(ship->y, tileSize);
+         SetupCamera();
      }
  
-     void RotateWorld(float ax, float ay, float az, float rad) {
-         Quat q = Quat::FromAxisAngle(ax, ay, az, rad);
--        rot = q * rot;
-+        rot = rot * q;          // world (fixed axes)
-         rot.Normalize();
-     }
+ private:
++    SampleGame& loader;
+     Object* ship;
  
+ void SetupCamera() {
+diff --git a/main.cpp b/main.cpp
+index ba37119..fe5cfe8 100644
+--- a/main.cpp
++++ b/main.cpp
+@@ -53,7 +53,7 @@ int main() {
+ loader.Load(world);
+     XboxController controller;
+ 	KeyboardController keys(window);
+-	SampleGameLogic logic(world,keys,loader.GetPlayerShip());
++	SampleGameLogic logic(world,keys,loader);
+ 	
+ 
+     std::cout << "World has " << world.Count() << " objects.\n";

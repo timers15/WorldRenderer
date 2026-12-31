@@ -53,7 +53,7 @@ int main() {
 loader.Load(world);
     XboxController controller;
 	KeyboardController keys(window);
-	SampleGameLogic logic(world,keys,loader.GetPlayerShip());
+	SampleGameLogic logic(world,keys,loader);
 	
 
     std::cout << "World has " << world.Count() << " objects.\n";

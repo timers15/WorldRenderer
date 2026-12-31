@@ -1,11 +1,13 @@
 #pragma once
 #include "GameLogic.h"
 #include "World.h"
+#include "SampleGame.h"
 
 class SampleGameLogic : public GameLogic {
 public:
-    SampleGameLogic(World& world, IGameController& controller, Object* mesh)
-        : GameLogic(world, controller), ship(mesh) {
+    SampleGameLogic(World& world, IGameController& controller, SampleGame& loader)
+        : GameLogic(world, controller), loader(loader)) {
+		ship=loader.GetPlayerShip();
 	}
 
     void Update(float dt) override {
@@ -46,13 +48,14 @@ printf("rot w=%.2f x=%.2f y=%.2f z=%.2f  yaw=%.1f\n",
 	}
 // after moving the ship
 float tileSize = 200.0f;   // same as the starfield size
-auto stars=world.GetStarField();
+auto stars=loader.GetStarField();
 stars->x = std::fmod(ship->x, tileSize);
 stars->y = std::fmod(ship->y, tileSize);
         SetupCamera();
     }
 
 private:
+    SampleGame& loader;
     Object* ship;
 
 void SetupCamera() {
