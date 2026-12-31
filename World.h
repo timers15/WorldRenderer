@@ -40,13 +40,18 @@ public:
     Quat rot;
     float scale = 1.0f;
     Quat modelAxis;
+
 void GetForward(float& fx, float& fy, float& fz) const {
     Quat q = rot * modelAxis;
-    fx = 2*(q.x*q.z + q.w*q.y);
-    fy = 2*(q.y*q.z - q.w*q.x);
-    fz = 1 - 2*(q.x*q.x + q.y*q.y);
-    // flip all three if it points backward
-    fx = -fx; fy = -fy; fz = -fz;
+    float w = q.w, x = q.x, y = q.y, z = q.z;
+    // third column of the rotation matrix = local +Z in world
+    fx =  2*(x*z + w*y);
+    fy =  2*(y*z - w*x);
+    fz =  1 - 2*(x*x + y*y);
+    // we want local -Z
+    fx = -fx;
+    fy = -fy;
+    fz = -fz;
 }
 // in Object
 virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
