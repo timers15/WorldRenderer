@@ -12,15 +12,14 @@ public:
 		auto stars = std::make_unique<Starfield>("assets/stars.jpg", 200.0f, 8.0f);
 		stars->z = -20.0f;
 		stars->name = "stars";
-		Starfield* starPtr = stars.get();
+		starfield = stars.get();
 		world.Add(std::move(stars));
 
         auto mesh = std::make_unique<Ship>();
         mesh->name = "player";
         mesh->scale = 0.2f;
         mesh->Pitch(-89);
-        player = mesh.get();
-        starPtr->target = player;
+        playerShip = mesh.get();
         world.Add(std::move(mesh));
 
 /*
@@ -33,8 +32,10 @@ public:
 */
     }
 
-    Object* GetPlayer() const { return player; }
+    Object* GetPlayerShip() const { return playerShip; }
+	Object *GetStarField() const { return starfield; }
 
 private:
-    Object* player = nullptr;
+    Object* playerShip = nullptr;
+	Object* starfield=nullptr;
 };

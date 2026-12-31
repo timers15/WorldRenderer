@@ -2,11 +2,12 @@
 #pragma once
 #include "World.h"
 #include "IGameController.h"
+#include "WorldLoader.h"
 
 class GameLogic {
 public:
-    GameLogic(World& world, IGameController& controller)
-        : world(world), controller(controller) {}
+    GameLogic(World& world, IGameController& controller, WorldLoader& loader)
+        : world(world), controller(controller), loader(loader) {}
 
     virtual ~GameLogic() = default;
 
@@ -15,4 +16,5 @@ public:
 protected:
     World& world;
     IGameController& controller;
+    WorldLoader& loader;
 };
