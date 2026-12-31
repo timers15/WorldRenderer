@@ -59,7 +59,7 @@ bool GetMarker(const std::string& name, float& x, float& y, float& z) override {
         }
         loaded = true;
         LoadTextures();
-        SetModelAxis(-90.0f, 0.0f, 0.0f);   // Blender Z-up -> OpenGL Y-up
+        SetModelAxis(0.0f, 0.0f, 00.0f);   // Blender Z-up -> OpenGL Y-up
         std::cout << "Loaded GLB: " << path
                   << " (" << model.meshes.size() << " meshes, "
                   << textures.size() << " textures)\n";

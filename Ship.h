@@ -13,6 +13,7 @@ public:
         hull = h.get();
         AddChild(std::move(h));
 
+	/*
         auto c = std::make_unique<CWIS>();
         c->scale = 1.0f;
         //c->y = 1.2f;
@@ -41,6 +42,7 @@ public:
 		
         portCWIS = c.get();
         AddChild(std::move(c));
+	*/
     }
 
     void Think(float dt) override {
