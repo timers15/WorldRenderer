@@ -22,7 +22,7 @@ public:
 	float ry=controller.GetAxis(IGameController::Axis::RightY);
 	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
     // control is down
-	if (ry<0&&!roll) {
+	if (ry<0) {
 		float fx, fy, fz;
 		float speed=10;
 		ship->GetForward(fx, fy, fz);
