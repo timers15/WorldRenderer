@@ -99,17 +99,12 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
     // World heading (degrees). Independent of local yaw/roll.
     float heading = 0;
     void SetHeading(float deg) {
+        float delta = deg - heading;
         heading = deg;
         while (heading < 0)    heading += 360.0f;
         while (heading >= 360) heading -= 360.0f;
-        float h = heading * 0.0174533f;
-        float p = GetPitch() * 0.0174533f;
-        float r = GetRoll()  * 0.0174533f;
-        Quat qh = Quat::FromAxisAngle(0, 1, 0, h);
-        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
-        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
-        rot = qh * qp * qr;
-        rot.Normalize();
+        // world yaw only — does not touch roll
+        YawWorld(delta);
     }
     void Heading(float deg) { SetHeading(heading + deg); }
 
