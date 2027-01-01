@@ -24,6 +24,7 @@ void mapButton(Button b, int i) override {
         mapAxisKey(Axis::RightX, GLFW_KEY_RIGHT, true);
         mapAxisKey(Axis::RightY, GLFW_KEY_UP);
         mapAxisKey(Axis::RightY, GLFW_KEY_DOWN, true);
+	MapButton(IGameController::Button::LB, GLFW_KEY_LEFT_CONTROL);
     }
 
     bool IsPressed(Button b) const override {

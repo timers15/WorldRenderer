@@ -20,13 +20,15 @@ public:
 	ship->Yaw(rx*dt*30.0);
 
 	float ry=controller.GetAxis(IGameController::Axis::RightY);
-	if (ry<0) {
+	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
+    // control is down
+	if (ry<0&&!roll) {
 		float fx, fy, fz;
 		float speed=10;
 		ship->GetForward(fx, fy, fz);
 		ship->x += fx * speed * dt;
 		ship->y += fy * speed * dt;
-		ship->z += fz * speed * dt;
+		//ship->z += fz * speed * dt;
 		if (stars) {
 			float tileSize = 200.0f;
 			// texture scroll handled by Starfield::Think
