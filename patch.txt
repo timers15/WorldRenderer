@@ -1,42 +1,13 @@
 diff --git a/World.h b/World.h
-index aaec4ed..4340eb8 100644
+index f17a479..42da1e5 100644
 --- a/World.h
 +++ b/World.h
-@@ -93,18 +93,20 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
-         rot.Normalize();
-     }
-     void SetYaw(float deg)   { SetYawPitchRoll(deg, GetPitch(), GetRoll()); }
--    void SetPitch(float deg) { SetYawPitchRoll(GetYaw(), deg, GetRoll()); }
- 
-     // World heading + stored roll. Heading never affects roll.
-     float heading = 0;
-+    float pitch   = 0;
-     float roll    = 0;
- 
-     void Rebuild() {
-         float h = heading * 0.0174533f;
-+        float p = pitch   * 0.0174533f;
-         float r = roll    * 0.0174533f;
--        Quat qh = Quat::FromAxisAngle(0, 0, 1, h);  // heading around Z (XY plane)
--        Quat qr = Quat::FromAxisAngle(0, 1, 0, r);  // roll around forward (Y)
--        rot = qh * qr;
-+        Quat qh = Quat::FromAxisAngle(0, 0, 1, h);  // heading around Z
-+        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);  // pitch around X
-+        Quat qr = Quat::FromAxisAngle(0, 1, 0, r);  // roll around Y
-+        rot = qh * qp * qr;
+@@ -106,7 +106,7 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+         Quat qh = Quat::FromAxisAngle(0, 0, 1, h);  // heading around Z
+         Quat qp = Quat::FromAxisAngle(1, 0, 0, p);  // pitch around X
+         Quat qr = Quat::FromAxisAngle(0, 1, 0, r);  // roll around Y
+-        rot = qh * qp * qr;
++        rot = qp * qr * qh;   // heading last
          rot.Normalize();
      }
      void SetHeading(float deg) {
-@@ -116,10 +118,11 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
-     void Heading(float deg) { SetHeading(heading + deg); }
-     void SetRoll(float deg) { roll = deg; Rebuild(); }
-     void Roll(float deg)    { roll += deg; Rebuild(); }
-+    void SetPitch(float deg) { pitch = deg; Rebuild(); }
-+    void Pitch(float deg)    { pitch += deg; Rebuild(); }
- 
-     // Incremental (degrees)
-     void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
--    void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
- 
-     void YawWorld(float deg)   { RotateWorld(0, 1, 0, deg * 0.0174533f); }
-     void PitchWorld(float deg) { RotateWorld(1, 0, 0, deg * 0.0174533f); }

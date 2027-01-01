@@ -24,7 +24,7 @@ public:
 	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
 	if (!roll) ship->Heading(rx*dt*30.0);
 	if (roll && rx!=0.0) {
-		ship->Roll(rx*dt*30.0);
+		ship->Roll(-rx*dt*90.0);
 	}
 	/*
 	if (!roll || rx==0.0) rollArm=true;

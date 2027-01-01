@@ -106,7 +106,7 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
         Quat qh = Quat::FromAxisAngle(0, 0, 1, h);  // heading around Z
         Quat qp = Quat::FromAxisAngle(1, 0, 0, p);  // pitch around X
         Quat qr = Quat::FromAxisAngle(0, 1, 0, r);  // roll around Y
-        rot = qh * qp * qr;
+        rot = qp * qr * qh;   // heading last
         rot.Normalize();
     }
     void SetHeading(float deg) {
