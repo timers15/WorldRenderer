@@ -4,6 +4,10 @@
 
 class SampleGameLogic : public GameLogic {
 
+float targetRoll=0;
+float currentRoll=0;
+bool rollArm=false;
+
 public:
     SampleGameLogic(World& world, IGameController& controller, WorldLoader& loader)
         : GameLogic(world, controller, loader) {
@@ -17,10 +21,29 @@ public:
         controller.Update();
 
 	float rx=controller.GetAxis(IGameController::Axis::RightX);
-	ship->Yaw(rx*dt*30.0);
+	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
+	if (!roll) ship->RollWorld(rx*dt*30.0);
+	if (roll && rx!=0.0) {
+		ship->Roll(rx*dt*30.0);
+	}
+	/*
+	if (!roll || rx==0.0) rollArm=true;
+	if (roll && rollArm) {
+		if (rx<0) {
+			if (targetRoll==1) targetRoll=0;
+			else if (targetRoll==0) targetRoll=-1;
+			rollArm=false;
+		}
+		if (rx>0) {
+			if (targetRoll==-1) targetRoll=0;
+			else if (targetRoll==0) targetRoll=1;
+			rollArm=false;
+		}
+		printf("%f\n",targetRoll);
+	}
+	*/
 
 	float ry=controller.GetAxis(IGameController::Axis::RightY);
-	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
     // control is down
 	if (ry<0) {
 		float fx, fy, fz;
@@ -34,6 +57,14 @@ public:
 			// texture scroll handled by Starfield::Think
 		}
 	}
+
+	float dr=targetRoll-currentRoll;
+	if (dr!=0) {
+		
+	}
+
+	//ship->SetRoll(targetRoll*89.9);
+
         SetupCamera();
     }
 
@@ -43,26 +74,11 @@ private:
 
 void SetupCamera() {
     if (!ship) return;
-if (!ship) return;
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-
-    glTranslatef(0, 0, -20);          // back
-    glRotatef(89.9f, 1, 0, 0);        // look down
-
-    // inverse of ship yaw (world Y)
-    Quat inv = ship->rot;
-    inv.x = -inv.x; inv.y = -inv.y; inv.z = -inv.z;
-    float w = inv.w, x = inv.x, y = inv.y, z = inv.z;
-    float m[16] = {
-        1 - 2*(y*y + z*z),  2*(x*y - w*z),      2*(x*z + w*y),      0,
-        2*(x*y + w*z),      1 - 2*(x*x + z*z),  2*(y*z - w*x),      0,
-        2*(x*z - w*y),      2*(y*z + w*x),      1 - 2*(x*x + y*y),  0,
-        0,                  0,                  0,                  1
-    };
-    glMultMatrixf(m);
-
-    glTranslatef(-ship->x, -ship->y,-ship->z);
+    glRotatef(ship->GetRoll(), 0, 0, 1);
+    glTranslatef(0, 0, -20);          // stay above
+    glTranslatef(-ship->x, -ship->y, -ship->z);
 }
 
 };

@@ -116,6 +116,11 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
         rot = rot * q;          // world (fixed axes)
         rot.Normalize();
     }
+void SetWorldRoll(float deg) {
+    float current = GetRoll();
+    float delta = deg - current;
+    RollWorld(delta);
+}
 
     // Getters (degrees)
     float GetYaw() const {
