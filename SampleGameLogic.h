@@ -72,14 +72,14 @@ private:
     Object* ship;
     Object* stars;
 
-
 void SetupCamera() {
     if (!ship) return;
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
 
     glTranslatef(0, 0, -20);
-
+    glRotatef(ship->heading, 0, 0, 1);   // try +, and after the translate
     glTranslatef(-ship->x, -ship->y, -ship->z);
 }
+
 };

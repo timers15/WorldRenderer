@@ -1,43 +1,12 @@
-diff --git a/World.h b/World.h
-index 751469e..22f3406 100644
---- a/World.h
-+++ b/World.h
-@@ -94,24 +94,32 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
-     }
-     void SetYaw(float deg)   { SetYawPitchRoll(deg, GetPitch(), GetRoll()); }
-     void SetPitch(float deg) { SetYawPitchRoll(GetYaw(), deg, GetRoll()); }
--    void SetRoll(float deg)  { SetYawPitchRoll(GetYaw(), GetPitch(), deg); }
+diff --git a/SampleGameLogic.h b/SampleGameLogic.h
+index 7f49dc6..54c914a 100644
+--- a/SampleGameLogic.h
++++ b/SampleGameLogic.h
+@@ -79,6 +79,7 @@ void SetupCamera() {
+     glLoadIdentity();
  
--    // World heading (degrees). Independent of local yaw/roll.
-+    // World heading + stored roll. Heading never affects roll.
-     float heading = 0;
-+    float roll    = 0;
-+
-+    void Rebuild() {
-+        float h = heading * 0.0174533f;
-+        float r = roll    * 0.0174533f;
-+        Quat qh = Quat::FromAxisAngle(0, 1, 0, h);  // world yaw
-+        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);  // local roll
-+        rot = qh * qr;
-+        rot.Normalize();
-+    }
-     void SetHeading(float deg) {
--        float delta = deg - heading;
-         heading = deg;
-         while (heading < 0)    heading += 360.0f;
-         while (heading >= 360) heading -= 360.0f;
--        // world yaw only — does not touch roll
--        YawWorld(delta);
-+        Rebuild();
-     }
-     void Heading(float deg) { SetHeading(heading + deg); }
-+    void SetRoll(float deg) { roll = deg; Rebuild(); }
-+    void Roll(float deg)    { roll += deg; Rebuild(); }
+     glTranslatef(0, 0, -20);
++    glRotatef(-ship->heading, 0, 0, 1);   // nose stays north
  
-     // Incremental (degrees)
-     void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
-     void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
--    void Roll(float deg)  { RotateLocal(0, 0, 1, deg * 0.0174533f); }
- 
-     void YawWorld(float deg)   { RotateWorld(0, 1, 0, deg * 0.0174533f); }
-     void PitchWorld(float deg) { RotateWorld(1, 0, 0, deg * 0.0174533f); }
+     glTranslatef(-ship->x, -ship->y, -ship->z);
+ }

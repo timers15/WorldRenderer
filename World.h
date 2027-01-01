@@ -55,9 +55,9 @@ void RotateVector(const Quat& q, float& x, float& y, float& z) const {
     z = iz*q.w + iw*q.z + ix*q.y - iy*q.x;
 }
 void GetForward(float& fx, float& fy, float& fz) const {
-    fx = 0; fy = 0; fz = -1;          // local forward
+    fx = 0; fy = 1; fz = 0;          // local forward = +Y
     Quat q = rot * modelAxis;
-    RotateVector(q, fx, fy, fz);      // world space
+    RotateVector(q, fx, fy, fz);
 }
 
 // in Object
@@ -102,8 +102,8 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
     void Rebuild() {
         float h = heading * 0.0174533f;
         float r = roll    * 0.0174533f;
-        Quat qh = Quat::FromAxisAngle(0, 1, 0, h);  // world yaw
-        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);  // local roll
+        Quat qh = Quat::FromAxisAngle(0, 0, 1, h);  // heading around Z (XY plane)
+        Quat qr = Quat::FromAxisAngle(0, 1, 0, r);  // roll around forward (Y)
         rot = qh * qr;
         rot.Normalize();
     }
