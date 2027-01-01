@@ -1,29 +1,21 @@
 diff --git a/World.h b/World.h
-index 60bcee1..5c5dfca 100644
+index aac9e42..b9aa76e 100644
 --- a/World.h
 +++ b/World.h
-@@ -97,6 +97,24 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
-     void SetRoll(float deg)  { SetYawPitchRoll(GetYaw(), GetPitch(), deg); }
- 
-     // Incremental (degrees)
-+    // World heading (degrees). Independent of local yaw.
-+    float heading = 0;
-+    void SetHeading(float deg) {
-+        heading = deg;
+@@ -100,6 +100,8 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+     float heading = 0;
+     void SetHeading(float deg) {
+         heading = deg;
 +        while (heading < 0)    heading += 360.0f;
 +        while (heading >= 360) heading -= 360.0f;
-+        // rebuild orientation: world heading, then current pitch/roll
-+        float h = heading * 0.0174533f;
-+        float p = GetPitch() * 0.0174533f;
-+        float r = GetRoll()  * 0.0174533f;
-+        Quat qh = Quat::FromAxisAngle(0, 1, 0, h);
-+        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
-+        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
-+        rot = qh * qp * qr;
-+        rot.Normalize();
-+    }
+         float h = heading * 0.0174533f;
+         float p = GetPitch() * 0.0174533f;
+         float r = GetRoll()  * 0.0174533f;
+@@ -109,6 +111,7 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+         rot = qh * qp * qr;
+         rot.Normalize();
+     }
 +    void Heading(float deg) { SetHeading(heading + deg); }
-+
+ 
+     // Incremental (degrees)
      void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
-     void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
-     void Roll(float deg)  { RotateLocal(0, 0, 1, deg * 0.0174533f); }

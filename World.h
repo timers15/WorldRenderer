@@ -100,6 +100,8 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
     float heading = 0;
     void SetHeading(float deg) {
         heading = deg;
+        while (heading < 0)    heading += 360.0f;
+        while (heading >= 360) heading -= 360.0f;
         float h = heading * 0.0174533f;
         float p = GetPitch() * 0.0174533f;
         float r = GetRoll()  * 0.0174533f;
@@ -109,6 +111,7 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
         rot = qh * qp * qr;
         rot.Normalize();
     }
+    void Heading(float deg) { SetHeading(heading + deg); }
 
     // Incremental (degrees)
     void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
