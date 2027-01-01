@@ -19,7 +19,6 @@ public:
         auto mesh = std::make_unique<Ship>();
         mesh->name = "player";
         mesh->scale = 0.2f;
-        mesh->Pitch(-89);
         playerShip = mesh.get();
         Register("PlayShip", playerShip);
         world.Add(std::move(mesh));

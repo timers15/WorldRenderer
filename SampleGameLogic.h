@@ -22,7 +22,7 @@ public:
 
 	float rx=controller.GetAxis(IGameController::Axis::RightX);
 	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
-	if (!roll) ship->RollWorld(rx*dt*30.0);
+	if (!roll) ship->Yaw(rx*dt*30.0);
 	if (roll && rx!=0.0) {
 		ship->Roll(rx*dt*30.0);
 	}
@@ -72,13 +72,14 @@ private:
     Object* ship;
     Object* stars;
 
+
 void SetupCamera() {
     if (!ship) return;
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glRotatef(ship->GetRoll(), 0, 0, 1);
-    glTranslatef(0, 0, -20);          // stay above
+
+    glTranslatef(0, 0, -20);
+
     glTranslatef(-ship->x, -ship->y, -ship->z);
 }
-
 };
