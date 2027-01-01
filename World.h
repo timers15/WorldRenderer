@@ -96,6 +96,20 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
     void SetPitch(float deg) { SetYawPitchRoll(GetYaw(), deg, GetRoll()); }
     void SetRoll(float deg)  { SetYawPitchRoll(GetYaw(), GetPitch(), deg); }
 
+    // World heading (degrees). Independent of local yaw/roll.
+    float heading = 0;
+    void SetHeading(float deg) {
+        heading = deg;
+        float h = heading * 0.0174533f;
+        float p = GetPitch() * 0.0174533f;
+        float r = GetRoll()  * 0.0174533f;
+        Quat qh = Quat::FromAxisAngle(0, 1, 0, h);
+        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
+        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
+        rot = qh * qp * qr;
+        rot.Normalize();
+    }
+
     // Incremental (degrees)
     void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
     void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }

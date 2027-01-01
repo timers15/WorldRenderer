@@ -1,54 +1,29 @@
-diff --git a/SampleGameLogic.h b/SampleGameLogic.h
-index 1b3508c..39fd36f 100644
---- a/SampleGameLogic.h
-+++ b/SampleGameLogic.h
-@@ -29,8 +29,7 @@ public:
- 		ship->z += fz * speed * dt;
- 		if (stars) {
- 			float tileSize = 200.0f;
--			stars->x = std::fmod(ship->x, tileSize);
--			stars->y = std::fmod(ship->y, tileSize);
-+			// texture scroll handled by Starfield::Think
- 		}
- 	}
-         SetupCamera();
-diff --git a/Starfield.h b/Starfield.h
-index 6f3f4e5..6050676 100644
---- a/Starfield.h
-+++ b/Starfield.h
-@@ -9,7 +9,8 @@
- class Starfield : public Object {
- public:
-     Object* target = nullptr;
--    float wrapSize = 200.0f;
-+    float scrollX = 0, scrollY = 0;
-+    float scrollScale = 0.01f;
+diff --git a/World.h b/World.h
+index 60bcee1..5c5dfca 100644
+--- a/World.h
++++ b/World.h
+@@ -97,6 +97,24 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+     void SetRoll(float deg)  { SetYawPitchRoll(GetYaw(), GetPitch(), deg); }
  
-     explicit Starfield(const std::string& texturePath, float size = 100.0f, float tile = 4.0f)
-         : size(size), tile(tile)
-@@ -19,8 +20,8 @@ public:
- 
-     void Think(float dt) override {
-         if (!target) return;
--        x = std::fmod(target->x, wrapSize);
--        y = std::fmod(target->y, wrapSize);
-+        scrollX = target->x * scrollScale;
-+        scrollY = target->y * scrollScale;
-     }
- 
-     void Render() override {
-@@ -38,10 +39,10 @@ public:
- float s = size * 0.5f;
- float zz = -30.0f;   // behind the ship
- glBegin(GL_QUADS);
--glTexCoord2f(0,    0);    glVertex3f(-s, -s, zz);
--glTexCoord2f(tile, 0);    glVertex3f( s, -s, zz);
--glTexCoord2f(tile, tile); glVertex3f( s,  s, zz);
--glTexCoord2f(0,    tile); glVertex3f(-s,  s, zz);
-+glTexCoord2f(scrollX,        scrollY);        glVertex3f(-s, -s, zz);
-+glTexCoord2f(scrollX + tile, scrollY);        glVertex3f( s, -s, zz);
-+glTexCoord2f(scrollX + tile, scrollY + tile); glVertex3f( s,  s, zz);
-+glTexCoord2f(scrollX,        scrollY + tile); glVertex3f(-s,  s, zz);
- glEnd();
-         glBindTexture(GL_TEXTURE_2D, 0);
-         glDepthMask(GL_TRUE);
+     // Incremental (degrees)
++    // World heading (degrees). Independent of local yaw.
++    float heading = 0;
++    void SetHeading(float deg) {
++        heading = deg;
++        while (heading < 0)    heading += 360.0f;
++        while (heading >= 360) heading -= 360.0f;
++        // rebuild orientation: world heading, then current pitch/roll
++        float h = heading * 0.0174533f;
++        float p = GetPitch() * 0.0174533f;
++        float r = GetRoll()  * 0.0174533f;
++        Quat qh = Quat::FromAxisAngle(0, 1, 0, h);
++        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
++        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
++        rot = qh * qp * qr;
++        rot.Normalize();
++    }
++    void Heading(float deg) { SetHeading(heading + deg); }
++
+     void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
+     void Pitch(float deg) { RotateLocal(1, 0, 0, deg * 0.0174533f); }
+     void Roll(float deg)  { RotateLocal(0, 0, 1, deg * 0.0174533f); }

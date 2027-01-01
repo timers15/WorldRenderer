@@ -22,7 +22,7 @@ public:
 
 	float rx=controller.GetAxis(IGameController::Axis::RightX);
 	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
-	if (!roll) ship->Yaw(rx*dt*30.0);
+	if (!roll) ship->Heading(rx*dt*30.0);
 	if (roll && rx!=0.0) {
 		ship->Roll(rx*dt*30.0);
 	}
