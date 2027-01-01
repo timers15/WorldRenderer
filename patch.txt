@@ -1,13 +1,13 @@
 diff --git a/World.h b/World.h
-index b9aa76e..25b5fbf 100644
+index 751469e..22f3406 100644
 --- a/World.h
 +++ b/World.h
-@@ -94,29 +94,31 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
+@@ -94,24 +94,32 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
      }
      void SetYaw(float deg)   { SetYawPitchRoll(deg, GetPitch(), GetRoll()); }
      void SetPitch(float deg) { SetYawPitchRoll(GetYaw(), deg, GetRoll()); }
 -    void SetRoll(float deg)  { SetYawPitchRoll(GetYaw(), GetPitch(), deg); }
--
+ 
 -    // World heading (degrees). Independent of local yaw/roll.
 +    // World heading + stored roll. Heading never affects roll.
      float heading = 0;
@@ -22,17 +22,12 @@ index b9aa76e..25b5fbf 100644
 +        rot.Normalize();
 +    }
      void SetHeading(float deg) {
+-        float delta = deg - heading;
          heading = deg;
          while (heading < 0)    heading += 360.0f;
          while (heading >= 360) heading -= 360.0f;
--        float h = heading * 0.0174533f;
--        float p = GetPitch() * 0.0174533f;
--        float r = GetRoll()  * 0.0174533f;
--        Quat qh = Quat::FromAxisAngle(0, 1, 0, h);
--        Quat qp = Quat::FromAxisAngle(1, 0, 0, p);
--        Quat qr = Quat::FromAxisAngle(0, 0, 1, r);
--        rot = qh * qp * qr;
--        rot.Normalize();
+-        // world yaw only — does not touch roll
+-        YawWorld(delta);
 +        Rebuild();
      }
      void Heading(float deg) { SetHeading(heading + deg); }
