@@ -50,6 +50,16 @@ public:
 		ship->vy += fy * speed * dt;
 		//ship->z += fz * speed * dt;
 	}
+	if (ry>0&&!roll) {
+		float heading = std::atan2(-ship->vx, -ship->vy) * 57.2958f;  // degrees, 0 = +Y
+		if (heading < 0) heading += 360.0f;	
+		if (heading>ship->heading) {
+			ship->Heading(90*dt);
+		}
+		if (heading<ship->heading) {
+			ship->Heading(-90*dt);
+		}
+	}
 
 	if (currentRoll!=targetRoll) {
 		float dv=dt*3.0;

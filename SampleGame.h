@@ -5,8 +5,13 @@
 #include "ExampleObjects.h"
 #include "Ship.h"
 #include "Starfield.h"
+#include "Exhaust.h"
 
 class SampleGame : public WorldLoader {
+private:
+    Object* playerShip = nullptr;
+	Starfield* starfield=nullptr;
+	Exhaust* exhaust=nullptr;
 public:
     void Load(World& world) override {
 		auto stars = std::make_unique<Starfield>("assets/stars.jpg", 200.0f, 8.0f);
@@ -24,12 +29,16 @@ public:
         world.Add(std::move(mesh));
 	starfield->target=playerShip;
 
+	auto em=std::make_unique<Exhaust>();
+	em->name="exhaust plume";
+	em->scale=1.0;
+	exhaust=em.get();
+	world.Add(std::move(em));
+	
+
     }
 
     Object* GetPlayerShip() const { return playerShip; }
 	Object *GetStarField() const { return starfield; }
 
-private:
-    Object* playerShip = nullptr;
-	Starfield* starfield=nullptr;
 };
