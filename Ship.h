@@ -2,11 +2,13 @@
 #include "World.h"
 #include "Hull.h"
 #include "CWIS.h"
+#include "Exhaust.h"
 
 class Ship : public Object {
     Hull* hull = nullptr;
     CWIS* starCWIS = nullptr;
 	CWIS *portCWIS=nullptr;
+	Exhaust *exhaust=nullptr;
 public:
     Ship() {
         auto h = std::make_unique<Hull>();
@@ -42,8 +44,23 @@ public:
 		
         portCWIS = c.get();
         AddChild(std::move(c));
+
+
+	auto em=std::make_unique<Exhaust>();
+	em->scale=15.0;
+	exhaust=em.get();
+	exhaust->on=true;
+	if (hull->GetMarker("engine",x,y,z)) {
+		em->x=x;
+		em->y=y;
+		em->z=z;
+	}
+	AddChild(std::move(em));
     }
 
+	void SetThrust(bool f) {
+		exhaust->on=f;
+	}
     void Think(float dt) override {
     }
 };

@@ -5,7 +5,6 @@
 #include "ExampleObjects.h"
 #include "Ship.h"
 #include "Starfield.h"
-#include "Exhaust.h"
 
 class SampleGame : public WorldLoader {
 private:
@@ -29,11 +28,6 @@ public:
         world.Add(std::move(mesh));
 	starfield->target=playerShip;
 
-	auto em=std::make_unique<Exhaust>();
-	em->name="exhaust plume";
-	em->scale=1.0;
-	exhaust=em.get();
-	world.Add(std::move(em));
 	
 
     }

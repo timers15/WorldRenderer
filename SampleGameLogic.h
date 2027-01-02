@@ -1,6 +1,7 @@
 #pragma once
 #include "GameLogic.h"
 #include "World.h"
+#include <algorithm>
 
 class SampleGameLogic : public GameLogic {
 
@@ -11,7 +12,7 @@ bool rollArm=false;
 public:
     SampleGameLogic(World& world, IGameController& controller, WorldLoader& loader)
         : GameLogic(world, controller, loader) {
-		ship=loader["PlayShip"];
+		ship=static_cast<Ship*>(loader["PlayShip"]);
 		stars=loader["StarField"];
 		
 	}
@@ -49,16 +50,22 @@ public:
 		ship->vx += fx * speed * dt;
 		ship->vy += fy * speed * dt;
 		//ship->z += fz * speed * dt;
+		ship->SetThrust(true);
+	} else {
+		ship->SetThrust(false);
 	}
+	
 	if (ry>0&&!roll) {
-		float heading = std::atan2(-ship->vx, -ship->vy) * 57.2958f;  // degrees, 0 = +Y
-		if (heading < 0) heading += 360.0f;	
-		if (heading>ship->heading) {
-			ship->Heading(90*dt);
-		}
-		if (heading<ship->heading) {
-			ship->Heading(-90*dt);
-		}
+	float heading = std::atan2(-ship->vx, -ship->vy) * 57.2958f;
+		float diff = heading - ship->heading;
+		while (diff >  180.0f) diff -= 360.0f;
+		while (diff < -180.0f) diff += 360.0f;
+
+		float step = 90.0f * dt;
+		if (diff > 0)
+		    ship->Heading(std::min(step, diff));
+		else if (diff < 0)
+		    ship->Heading(std::max(-step, diff));
 	}
 
 	if (currentRoll!=targetRoll) {
@@ -78,7 +85,7 @@ public:
     }
 
 private:
-    Object* ship;
+    Ship* ship;
     Object* stars;
 
 void SetupCamera() {
