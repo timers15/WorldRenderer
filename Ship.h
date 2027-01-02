@@ -45,6 +45,5 @@ public:
     }
 
     void Think(float dt) override {
-        //Yaw(30.0f * dt);   // 30 deg/sec
     }
 };

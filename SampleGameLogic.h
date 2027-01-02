@@ -21,49 +21,48 @@ public:
         controller.Update();
 
 	float rx=controller.GetAxis(IGameController::Axis::RightX);
+	float ry=controller.GetAxis(IGameController::Axis::RightY);
 	bool roll= (controller.IsPressed(IGameController::Button::LB)) ;
-	if (!roll) ship->Heading(rx*dt*30.0);
-	if (roll && rx!=0.0) {
-		ship->Roll(-rx*dt*90.0);
-	}
-	/*
+	if (!roll) ship->Heading(rx*dt*90.0);
 	if (!roll || rx==0.0) rollArm=true;
 	if (roll && rollArm) {
-		if (rx<0) {
+		if (rx>0) {
 			if (targetRoll==1) targetRoll=0;
 			else if (targetRoll==0) targetRoll=-1;
 			rollArm=false;
 		}
-		if (rx>0) {
+		if (rx<0) {
 			if (targetRoll==-1) targetRoll=0;
 			else if (targetRoll==0) targetRoll=1;
 			rollArm=false;
 		}
-		printf("%f\n",targetRoll);
-	}
-	*/
-
-	float ry=controller.GetAxis(IGameController::Axis::RightY);
-    // control is down
-	if (ry<0) {
-		float fx, fy, fz;
-		float speed=10;
-		ship->GetForward(fx, fy, fz);
-		ship->x += fx * speed * dt;
-		ship->y += fy * speed * dt;
-		//ship->z += fz * speed * dt;
-		if (stars) {
-			float tileSize = 200.0f;
-			// texture scroll handled by Starfield::Think
+		if (ry<0) {
+			targetRoll=0;
 		}
 	}
 
-	float dr=targetRoll-currentRoll;
-	if (dr!=0) {
-		
+    // control is down
+	if (ry<0&& !roll) {
+		float fx, fy, fz;
+		float speed=100;
+		ship->GetForward(fx, fy, fz);
+		ship->vx += fx * speed * dt;
+		ship->vy += fy * speed * dt;
+		//ship->z += fz * speed * dt;
 	}
 
-	//ship->SetRoll(targetRoll*89.9);
+	if (currentRoll!=targetRoll) {
+		float dv=dt*3.0;
+		if (fabs(currentRoll-targetRoll)<dv) currentRoll=targetRoll;
+		if (targetRoll<currentRoll) currentRoll-=dv;
+		if (targetRoll>currentRoll) currentRoll+=dv;
+
+
+	}
+	ship->SetRoll(currentRoll*89.9);
+	ship->x+=ship->vx*dt;
+	ship->y+=ship->vy*dt;
+
 
         SetupCamera();
     }

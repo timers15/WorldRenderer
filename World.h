@@ -42,6 +42,7 @@ public:
     float scale = 1.0f;
     Quat modelAxis;
     std::string name;
+	float vx=0,vy=0,vz=0;
 
 
 void RotateVector(const Quat& q, float& x, float& y, float& z) const {
