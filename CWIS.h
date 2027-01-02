@@ -35,16 +35,6 @@ public:
 	}
 
 	void Think(float dt) override {
-		/*
-		if (rolled) {
-			turret->SetPitch(89.9);		
-			setCLR(center,0,360.0);
-		} else {
-			turret->SetPitch(0);
-			setCLR(center,center-89,center+89);
-		}
-		*/
-
-		
+		turret->Yaw(30*dt);
 	}
 };

@@ -122,7 +122,8 @@ virtual bool GetMarker(const std::string& name, float& x, float& y, float& z) {
     void Pitch(float deg)    { pitch += deg; Rebuild(); }
 
     // Incremental (degrees)
-    void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
+    //void Yaw(float deg)   { RotateLocal(0, 1, 0, deg * 0.0174533f); }
+void Yaw(float deg) { RotateLocal(0, 0, 1, deg * 0.0174533f); }
 
     void YawWorld(float deg)   { RotateWorld(0, 1, 0, deg * 0.0174533f); }
     void PitchWorld(float deg) { RotateWorld(1, 0, 0, deg * 0.0174533f); }

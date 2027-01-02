@@ -17,7 +17,7 @@ public:
         c->scale = 1.0f;
         //c->y = 1.2f;
 	//c->x=-0.8;
-	//c->Yaw(90.0);
+	c->Yaw(90.0);
 	c->setCenter(90.0);
 	float x,y,z;
 	if (hull->GetMarker("starCWISBase",x,y,z)) {
@@ -32,7 +32,6 @@ public:
         starCWIS = c.get();
         AddChild(std::move(c));
 
-	/*
         c = std::make_unique<CWIS>();
         c->scale = 1.0f;
 	c->Yaw(270.0);
@@ -43,7 +42,6 @@ public:
 		
         portCWIS = c.get();
         AddChild(std::move(c));
-	*/
     }
 
     void Think(float dt) override {
